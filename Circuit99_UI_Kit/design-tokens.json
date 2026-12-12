@@ -1,0 +1,14 @@
+{
+  "name": "Circuit 99",
+  "colors": {
+    "elevatorBackground": "#181710", "gameplayBackground": "#0D121C", "directoryBackground": "#111210",
+    "brass": "#D2B477", "mutedBrass": "#A28C61", "cream": "#F1E3C3", "secondaryText": "#9B9D98",
+    "signal": "#7CE0BA", "displayAmber": "#FFB454", "inactiveComponent": "#303630"
+  },
+  "typography": {"display": "system serif", "labels": "system sans-serif with tracking", "readouts": "system monospaced"},
+  "spacingPoints": [8,12,16,24,32],
+  "suggestedOuterPaddingPoints": 24,
+  "suggestedPrimaryButtonHeightPoints": 56,
+  "minimumTouchTargetPoints": 44,
+  "suggestedCornerRadiusPoints": 12
+}

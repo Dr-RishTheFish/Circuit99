@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Environment & Unrelated Local Files (Never Commit)
+.env
+.env.*
+*.local
+
+# Swift Package Manager & Xcode Build Artifacts
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Xcode User State (keep project.pbxproj clean via xcodegen generate)
+xcuserdata/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcuserdatad/
+*.moved-aside
+
+# QA Temporary Outputs (keep curated screenshots under artifacts/qa/vertical-slice if tracked, or ignore tmp)
+tmp/

@@ -1,0 +1,600 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AD974E2AFFF18DB8C1429A8 /* Circuit99Engine in Frameworks */ = {isa = PBXBuildFile; productRef = 8E9FA2ECE499E9DE245DE68E /* Circuit99Engine */; };
+		2734215886CE768D1A97EED6 /* Circuit99Engine in Frameworks */ = {isa = PBXBuildFile; productRef = 24FAE2AC3A14C2A0B4CEF636 /* Circuit99Engine */; };
+		ADAA7084B86ADA6B03C25AEF /* BaselineAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8BA689C20E7C582BC530A6 /* BaselineAppTests.swift */; };
+		E820FED948AB65A8EBA41AB6 /* Circuit99App.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8883C28E24FBFABC8613D44 /* Circuit99App.swift */; };
+		FEC3812A2C0647016A78D8DA /* BaselineUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0FD194EA3C7194BA6BC253C /* BaselineUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		81ED890CC96F16BE910BB014 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6B513F71EE9609534804E8A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D9F9B99B28FDDB9D6629107;
+			remoteInfo = Circuit99;
+		};
+		F555AE05C4984AC72E8E1D49 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6B513F71EE9609534804E8A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D9F9B99B28FDDB9D6629107;
+			remoteInfo = Circuit99;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		231211A7D19F86F5AD3EF202 /* Circuit99.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Circuit99.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B8BA689C20E7C582BC530A6 /* BaselineAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaselineAppTests.swift; sourceTree = "<group>"; };
+		4FFF0A15C6495B24A8D43DEE /* Circuit99UITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Circuit99UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		66E37FD9897435BFE2C7B48B /* Circuit99AppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Circuit99AppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3037861B39746BF21102E08 /* Circuit99Engine */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Circuit99Engine; path = Packages/Circuit99Engine; sourceTree = SOURCE_ROOT; };
+		E8883C28E24FBFABC8613D44 /* Circuit99App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Circuit99App.swift; sourceTree = "<group>"; };
+		F0FD194EA3C7194BA6BC253C /* BaselineUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaselineUITests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4075D710146BD7FE2ADB29E5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0AD974E2AFFF18DB8C1429A8 /* Circuit99Engine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8DE3E04F69108E525F91A711 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2734215886CE768D1A97EED6 /* Circuit99Engine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		17D82410DC58B0C651F2A083 /* Circuit99AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				4B8BA689C20E7C582BC530A6 /* BaselineAppTests.swift */,
+			);
+			path = Circuit99AppTests;
+			sourceTree = "<group>";
+		};
+		711F2C54FFD5CB16E5E07604 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				8955F798788006D842FBEB24 /* App */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		71DBCA67881C4768ED5C6988 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				81EECB1B0F4D42C2A763655A /* Circuit99UITests */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		81EECB1B0F4D42C2A763655A /* Circuit99UITests */ = {
+			isa = PBXGroup;
+			children = (
+				F0FD194EA3C7194BA6BC253C /* BaselineUITests.swift */,
+			);
+			path = Circuit99UITests;
+			sourceTree = "<group>";
+		};
+		8955F798788006D842FBEB24 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E8883C28E24FBFABC8613D44 /* Circuit99App.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A5BAA3B81EF744896D26FB93 = {
+			isa = PBXGroup;
+			children = (
+				DE246E3982F5EB47FC7F2752 /* App */,
+				FDF8C3D6287A6502433120BA /* Packages */,
+				F2490A520E67B7A076CE9DE2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DAB0D3E6B2FF74DB02973404 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				17D82410DC58B0C651F2A083 /* Circuit99AppTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		DE246E3982F5EB47FC7F2752 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				711F2C54FFD5CB16E5E07604 /* Sources */,
+				DAB0D3E6B2FF74DB02973404 /* Tests */,
+				71DBCA67881C4768ED5C6988 /* UITests */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F2490A520E67B7A076CE9DE2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				231211A7D19F86F5AD3EF202 /* Circuit99.app */,
+				66E37FD9897435BFE2C7B48B /* Circuit99AppTests.xctest */,
+				4FFF0A15C6495B24A8D43DEE /* Circuit99UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FDF8C3D6287A6502433120BA /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C3037861B39746BF21102E08 /* Circuit99Engine */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0FEDCF9E337B1A50F5253996 /* Circuit99UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 20E5318B43022A7CB53C7EBA /* Build configuration list for PBXNativeTarget "Circuit99UITests" */;
+			buildPhases = (
+				0D509EEE97FB48687CA22DB8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B2BC13BC04ED7AD1F292B2F /* PBXTargetDependency */,
+			);
+			name = Circuit99UITests;
+			packageProductDependencies = (
+			);
+			productName = Circuit99UITests;
+			productReference = 4FFF0A15C6495B24A8D43DEE /* Circuit99UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		3FF33B13D97CC1B02FF05A08 /* Circuit99AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 51273A591AB170BB154666A9 /* Build configuration list for PBXNativeTarget "Circuit99AppTests" */;
+			buildPhases = (
+				8B6C2871BB8635D9BDD77FB8 /* Sources */,
+				4075D710146BD7FE2ADB29E5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				09032002EA0E6B7C662B229D /* PBXTargetDependency */,
+			);
+			name = Circuit99AppTests;
+			packageProductDependencies = (
+				8E9FA2ECE499E9DE245DE68E /* Circuit99Engine */,
+			);
+			productName = Circuit99AppTests;
+			productReference = 66E37FD9897435BFE2C7B48B /* Circuit99AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8D9F9B99B28FDDB9D6629107 /* Circuit99 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 408CABA42BC709A84FC72AD5 /* Build configuration list for PBXNativeTarget "Circuit99" */;
+			buildPhases = (
+				56D20467CFEE370B06671A32 /* Sources */,
+				8DE3E04F69108E525F91A711 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Circuit99;
+			packageProductDependencies = (
+				24FAE2AC3A14C2A0B4CEF636 /* Circuit99Engine */,
+			);
+			productName = Circuit99;
+			productReference = 231211A7D19F86F5AD3EF202 /* Circuit99.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6B513F71EE9609534804E8A0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0FEDCF9E337B1A50F5253996 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 8D9F9B99B28FDDB9D6629107;
+					};
+					3FF33B13D97CC1B02FF05A08 = {
+						ProvisioningStyle = Automatic;
+					};
+					8D9F9B99B28FDDB9D6629107 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D746CF56E854116C7FDAFC0B /* Build configuration list for PBXProject "Circuit99" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A5BAA3B81EF744896D26FB93;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8AC3AF50DD05A004ED4B293F /* XCLocalSwiftPackageReference "Packages/Circuit99Engine" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F2490A520E67B7A076CE9DE2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8D9F9B99B28FDDB9D6629107 /* Circuit99 */,
+				3FF33B13D97CC1B02FF05A08 /* Circuit99AppTests */,
+				0FEDCF9E337B1A50F5253996 /* Circuit99UITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0D509EEE97FB48687CA22DB8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEC3812A2C0647016A78D8DA /* BaselineUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56D20467CFEE370B06671A32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E820FED948AB65A8EBA41AB6 /* Circuit99App.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B6C2871BB8635D9BDD77FB8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ADAA7084B86ADA6B03C25AEF /* BaselineAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		09032002EA0E6B7C662B229D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8D9F9B99B28FDDB9D6629107 /* Circuit99 */;
+			targetProxy = F555AE05C4984AC72E8E1D49 /* PBXContainerItemProxy */;
+		};
+		1B2BC13BC04ED7AD1F292B2F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8D9F9B99B28FDDB9D6629107 /* Circuit99 */;
+			targetProxy = 81ED890CC96F16BE910BB014 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00B4A8D13B6F00F60C286088 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.circuit99.Circuit99AppTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Circuit99.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Circuit99";
+			};
+			name = Release;
+		};
+		291A038C5F96C32A819BAAB5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.circuit99.Circuit99UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Circuit99;
+			};
+			name = Release;
+		};
+		3989A04F40C75CB1286F5707 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Circuit 99";
+				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.circuit99.app;
+				PRODUCT_NAME = Circuit99;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		74E8B1618C2F20B18BBD8123 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.circuit99.Circuit99AppTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Circuit99.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Circuit99";
+			};
+			name = Debug;
+		};
+		99830657AC4CEF62382BA75F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B9CE84DFE78C727FECC8D715 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Circuit 99";
+				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.circuit99.app;
+				PRODUCT_NAME = Circuit99;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C1407E56DDFA8C2224293344 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.circuit99.Circuit99UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Circuit99;
+			};
+			name = Debug;
+		};
+		F76B8E9A7D9EB6776D1ED18E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		20E5318B43022A7CB53C7EBA /* Build configuration list for PBXNativeTarget "Circuit99UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1407E56DDFA8C2224293344 /* Debug */,
+				291A038C5F96C32A819BAAB5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		408CABA42BC709A84FC72AD5 /* Build configuration list for PBXNativeTarget "Circuit99" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3989A04F40C75CB1286F5707 /* Debug */,
+				B9CE84DFE78C727FECC8D715 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		51273A591AB170BB154666A9 /* Build configuration list for PBXNativeTarget "Circuit99AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74E8B1618C2F20B18BBD8123 /* Debug */,
+				00B4A8D13B6F00F60C286088 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D746CF56E854116C7FDAFC0B /* Build configuration list for PBXProject "Circuit99" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F76B8E9A7D9EB6776D1ED18E /* Debug */,
+				99830657AC4CEF62382BA75F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8AC3AF50DD05A004ED4B293F /* XCLocalSwiftPackageReference "Packages/Circuit99Engine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Circuit99Engine;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		24FAE2AC3A14C2A0B4CEF636 /* Circuit99Engine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Circuit99Engine;
+		};
+		8E9FA2ECE499E9DE245DE68E /* Circuit99Engine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Circuit99Engine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 6B513F71EE9609534804E8A0 /* Project object */;
+}

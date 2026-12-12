@@ -1,0 +1,96 @@
+name: Circuit99
+options:
+  bundleIdPrefix: com.circuit99
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+  groupSortPosition: top
+
+packages:
+  Circuit99Engine:
+    path: Packages/Circuit99Engine
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  Circuit99:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: App/Sources
+    resources:
+      - path: App/Resources
+    dependencies:
+      - package: Circuit99Engine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.circuit99.app
+        PRODUCT_NAME: Circuit99
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Circuit 99"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UILaunchScreen_Generation: NO
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: "Circuit 99"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+
+  Circuit99AppTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: App/Tests/Circuit99AppTests
+    dependencies:
+      - target: Circuit99
+      - package: Circuit99Engine
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Circuit99.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Circuit99"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  Circuit99UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: App/UITests/Circuit99UITests
+    dependencies:
+      - target: Circuit99
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Circuit99
+
+schemes:
+  Circuit99:
+    build:
+      targets:
+        Circuit99: all
+        Circuit99AppTests: [test]
+        Circuit99UITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: Circuit99AppTests
+        - name: Circuit99UITests
+    archive:
+      config: Release

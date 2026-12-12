@@ -1,0 +1,2 @@
+# Instructions for Antigravity
+Read DESIGN.md and design-tokens.json. Inspect references/Circuit99-master.png first, then the four cropped screens. The two original style references are secondary. Preserve the approved minimal brass-and-black aesthetic. Use native SwiftUI views and vector circuits rather than embedding screenshots. Follow the separate Circuit 99 master project prompt and approved /grill-me and /plan decisions. Build a verified Floor 01 vertical slice before expanding to Floors 02–10. Do not implement online features or redesign the UI without approval.

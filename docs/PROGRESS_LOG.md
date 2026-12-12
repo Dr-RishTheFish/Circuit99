@@ -1,28 +1,28 @@
 # Circuit 99 — Implementation Progress Log
 
 ## Milestone 0 — Repository Scaffolding & Shared Contracts (Completed)
-- **Workspace Hygiene**:
-  - Initialized local Git repository (`main`).
-  - Replaced legacy `.gitignore` with native iOS / Xcode / SPM / `.env*` ignore rules.
-  - Preserved `.env.example` and `.env.local` on disk while excluding them from Git and the `Circuit99` app target.
-  - Preserved `PROJECT_HANDOFF.md` and `Circuit99_UI_Kit/` intact.
-- **Created**:
-  - `project.yml` (XcodeGen source of truth: iOS 18.0, iPhone portrait-only, Swift 6 strict concurrency, `Circuit99`, `Circuit99AppTests`, `Circuit99UITests`).
-  - Generated `Circuit99.xcodeproj` via `xcodegen generate`.
-  - `Packages/Circuit99Engine` pure-Swift SPM package with frozen shared contracts (`CircuitComponents`, `CircuitPresentation`, `CircuitGraph`, `SolverContracts`, `ValidationModels`, `ChallengeModels`, `ChallengeEngine`, `ScoringModels`, `ProgressionModels`, `ChallengeSession`, `FloorCatalog`).
-  - Minimal compilable `Circuit99` app stub, `Assets.xcassets`, `Info.plist`, and baseline unit/UI test stubs.
-- **Verification**:
-  - `swift test --package-path Packages/Circuit99Engine`: Passed (1 test, 0 failures).
-  - `xcodegen generate`: Passed.
-  - `xcodebuild build -project Circuit99.xcodeproj -scheme Circuit99 -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.0'`: Passed.
-- **Workstreams**:
-  - `coordinator` (Integration Owner): Milestone 0 baseline.
+- **Commit**: `e6f45ad`
+- Initialized Git (`main`), replaced `.gitignore`, preserved `.env.example` / `.env.local` (excluded from Git and bundle), created `project.yml` + `Circuit99.xcodeproj`, froze `Circuit99Engine` contracts and `FloorCatalog` (`1...99`).
 
-## Milestones 1–4 — Floor 01 Vertical Slice (In Progress via /swarm)
-- **Planned Swarm Workers**:
-  - `monitor`: Swarm stall monitor.
-  - `solver-engineer`: Pure-Swift DC MNA solver, `SeededGenerator`, parser/formatters, scoring, progression/session reducers, Floor 01 engine + unit tests.
-  - `design-system-ui`: Native SwiftUI tokens, typography, brushed-brass elevator doors, Directory (`01–99`), Settings, `SchematicCanvasView`, slider/drawer/diagnostic/`Cleared.` views.
-  - `persistence-nav`: `SchemaV1` SwiftData models, non-destructive `PersistenceController`, `PersistenceMapper`, `ProgressionStore`, debounced `NavigationCoordinator`, haptic feedback, `SwiftDataIntegrationTests`.
-- **Remaining Tasks**:
-  - Wire complete Floor 01 vertical slice (`ChallengeView` + `RootView`), pass Milestone 4 QA gate on `iPhone 16 Pro` and `iPhone SE (3rd generation)`, then pause for user review before Milestones 5–8.
+## Milestone 1 — Pure-Swift Engineering Engine & Validated MNA Solver (Completed)
+- **Workstream**: `solver-engineer`
+- **Implemented**:
+  - `LinearSystemSolver.swift` (Gaussian elimination with partial pivoting, relative singularity check, residual verification).
+  - `MNASystemBuilder.swift`, `DCCircuitSolver.swift`, `EquivalentResistanceAnalyzer.swift`.
+  - `SeededGenerator.swift` (`SplitMix64`), `NumericalInputParser.swift`, `Formatters.swift`.
+  - `StarScoringEngine.swift`, `ProgressionReducer.swift`, `ChallengeSessionReducer.swift`, `DCChallengeEngine.swift`.
+  - `Floor01OhmsLaw.swift` (canonical `12 V`, `3 A` target, `4 Ω` solution + constructive seeded variants, 3 progressive hints, directional MNA diagnostics, worked solution).
+- **Verification**: `swift test --package-path Packages/Circuit99Engine` — **41 tests passed, 0 failures**.
+
+## Milestone 2 — Native Design System, Navigation & SwiftData Persistence (Completed)
+- **Workstreams**: `design-system-ui`, `persistence-nav`
+- **Implemented**:
+  - `ThemeTokens`, `Typography`, `BrassSurfaceStyle`, `PrimaryActionButtonStyle`.
+  - `ElevatorDoorsView`, `FloorIndicatorView`, `PrecisionSliderView`, `EngineersNotesDrawer`, `DiagnosticBannerView`, `SchematicCanvasView`, `SchematicSymbolRenderer`, `SignalFlowAnimator`.
+  - `ElevatorView`, `DirectorySheetView` (`01–99`), `SettingsSheetView`, `CompletionView` (factual non-mastery label + formula card).
+  - `SchemaV1`, `PersistenceController` (non-destructive error recovery), `PersistenceMapper`, `ProgressionStore`, `NavigationCoordinator`, `MotionPreference`, `HapticService`, `FeedbackService`.
+- **Verification**: `xcodebuild test ... -only-testing:Circuit99AppTests` on `iPhone 16 Pro (OS=18.0)` — **20 tests passed, 0 failures**.
+
+## Milestone 3 & 4 — Floor 01 Vertical Slice & Simulator QA (In Progress)
+- **Wave 2**: Wiring `ChallengeView`, `RootView`, `Circuit99App`, and `Circuit99UITests`.
+- **Gate Remaining**: Full `iPhone 16 Pro` & `iPhone SE (3rd generation)` test pass + visual QA screenshot comparison against `Circuit99-master.png` and `screens/01–04.png`.

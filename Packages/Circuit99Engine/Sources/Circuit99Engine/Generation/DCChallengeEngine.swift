@@ -20,7 +20,21 @@ public struct DCChallengeEngine: ChallengeEngine, Sendable {
         switch floorID {
         case 1:
             return Floor01OhmsLaw.makeChallenge(seed: seed, preferCanonical: preferCanonical)
-        case 2...10:
+        case 2:
+            return Floor02SeriesCircuits.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 3:
+            return Floor03ParallelCircuits.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 4:
+            return Floor04ElectricalPower.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 5:
+            return Floor05VoltageDivider.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 6:
+            return Floor06KCL.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 7:
+            return Floor07KVL.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 8:
+            return Floor08MixedCircuits.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 9...10:
             throw ChallengeEngineError.floorNotImplemented(floorID)
         default:
             throw ChallengeEngineError.invalidFloorID(floorID)
@@ -135,6 +149,20 @@ public struct DCChallengeEngine: ChallengeEngine, Sendable {
         switch instance.floorID {
         case 1:
             return Floor01OhmsLaw.submit(for: instance, workingState: workingState, solver: solver)
+        case 2:
+            return Floor02SeriesCircuits.submit(for: instance, workingState: workingState, solver: solver)
+        case 3:
+            return Floor03ParallelCircuits.submit(for: instance, workingState: workingState, solver: solver)
+        case 4:
+            return Floor04ElectricalPower.submit(for: instance, workingState: workingState, solver: solver)
+        case 5:
+            return Floor05VoltageDivider.submit(for: instance, workingState: workingState, solver: solver)
+        case 6:
+            return Floor06KCL.submit(for: instance, workingState: workingState, solver: solver)
+        case 7:
+            return Floor07KVL.submit(for: instance, workingState: workingState, solver: solver)
+        case 8:
+            return Floor08MixedCircuits.submit(for: instance, workingState: workingState, solver: solver)
         default:
             return SubmissionOutcome(
                 isAccepted: false,
@@ -156,6 +184,20 @@ public struct DCChallengeEngine: ChallengeEngine, Sendable {
         switch instance.floorID {
         case 1:
             return Floor01OhmsLaw.revealSolutionState(for: instance, workingState: workingState)
+        case 2:
+            return Floor02SeriesCircuits.revealSolutionState(for: instance, workingState: workingState)
+        case 3:
+            return Floor03ParallelCircuits.revealSolutionState(for: instance, workingState: workingState)
+        case 4:
+            return Floor04ElectricalPower.revealSolutionState(for: instance, workingState: workingState)
+        case 5:
+            return Floor05VoltageDivider.revealSolutionState(for: instance, workingState: workingState)
+        case 6:
+            return Floor06KCL.revealSolutionState(for: instance, workingState: workingState)
+        case 7:
+            return Floor07KVL.revealSolutionState(for: instance, workingState: workingState)
+        case 8:
+            return Floor08MixedCircuits.revealSolutionState(for: instance, workingState: workingState)
         default:
             return workingState
         }

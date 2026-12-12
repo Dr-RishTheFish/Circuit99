@@ -69,6 +69,9 @@ public struct ChallengeSessionReducer: Sendable {
                 next.workingState.numericalInput = ""
                 next.currentStageIndex += 1
                 next.workingState.lockedComponentIDs.formUnion(next.currentStage.lockedComponentIDs)
+                for (componentID, override) in next.currentStage.entryOverrides {
+                    next.workingState.componentOverrides[componentID] = override
+                }
             } else if outcome.completedChallenge || next.currentStageIndex + 1 >= next.instance.stages.count {
                 next.isTimerRunning = false
                 let scoringInput = StarScoringInput(

@@ -10,6 +10,7 @@ public struct PrecisionSliderView: View {
     private let value: Double
     private let unit: EngineeringUnit
     private let isEnabled: Bool
+    private let compactSpacing: Bool
     private let onChange: @MainActor (Double) -> Void
 
     @State private var isDragging = false
@@ -18,6 +19,7 @@ public struct PrecisionSliderView: View {
         spec: SliderParameterSpec,
         value: Double,
         isEnabled: Bool = true,
+        compactSpacing: Bool = false,
         onChange: @escaping @MainActor (Double) -> Void
     ) {
         self.label = spec.label
@@ -27,6 +29,7 @@ public struct PrecisionSliderView: View {
         self.value = value
         self.unit = spec.unit
         self.isEnabled = isEnabled
+        self.compactSpacing = compactSpacing
         self.onChange = onChange
     }
 
@@ -38,6 +41,7 @@ public struct PrecisionSliderView: View {
         value: Double,
         unit: EngineeringUnit,
         isEnabled: Bool = true,
+        compactSpacing: Bool = false,
         onChange: @escaping @MainActor (Double) -> Void
     ) {
         self.label = label
@@ -47,6 +51,7 @@ public struct PrecisionSliderView: View {
         self.value = value
         self.unit = unit
         self.isEnabled = isEnabled
+        self.compactSpacing = compactSpacing
         self.onChange = onChange
     }
 
@@ -65,7 +70,7 @@ public struct PrecisionSliderView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: ThemeTokens.spacingSM) {
+        VStack(alignment: .leading, spacing: compactSpacing ? 2 : ThemeTokens.spacingSM) {
             HStack(alignment: .firstTextBaseline) {
                 Text(label.uppercased())
                     .circuitTypography(.trackedCaption, weight: .medium)

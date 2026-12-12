@@ -33,13 +33,33 @@ public struct ElevatorDoorsView: View {
                     // Shaft interior revealed as doors part or dissolve
                     shaftInteriorView(progress: doorProgress)
 
-                    // Symmetric brushed-brass doors
+                    // Symmetric brushed-brass doors with subtle metallic inner bevels at the seam
                     HStack(spacing: seamWidth) {
                         BrushedBrassPanelView(brushLineCount: 16)
+                            .overlay(alignment: .trailing) {
+                                Rectangle()
+                                    .fill(ThemeTokens.cream.opacity(0.16))
+                                    .frame(width: 1)
+                            }
+                            .overlay(alignment: .leading) {
+                                Rectangle()
+                                    .fill(Color.black.opacity(0.28))
+                                    .frame(width: 1)
+                            }
                             .frame(width: leafWidth, height: innerHeight)
                             .offset(x: reduceMotion ? 0 : -slideDistance)
 
                         BrushedBrassPanelView(brushLineCount: 16)
+                            .overlay(alignment: .leading) {
+                                Rectangle()
+                                    .fill(ThemeTokens.cream.opacity(0.12))
+                                    .frame(width: 1)
+                            }
+                            .overlay(alignment: .trailing) {
+                                Rectangle()
+                                    .fill(Color.black.opacity(0.28))
+                                    .frame(width: 1)
+                            }
                             .frame(width: leafWidth, height: innerHeight)
                             .offset(x: reduceMotion ? 0 : slideDistance)
                     }
@@ -51,6 +71,21 @@ public struct ElevatorDoorsView: View {
                 }
                 .frame(width: innerWidth, height: innerHeight)
                 .clipped()
+                .overlay(alignment: .top) {
+                    LinearGradient(
+                        colors: [Color.black.opacity(0.32), Color.clear],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 6)
+                    .allowsHitTesting(false)
+                }
+                .overlay(alignment: .bottom) {
+                    Rectangle()
+                        .fill(ThemeTokens.cream.opacity(0.10))
+                        .frame(height: 1)
+                        .allowsHitTesting(false)
+                }
                 .overlay(
                     Rectangle()
                         .strokeBorder(ThemeTokens.mutedBrass.opacity(0.5), lineWidth: 1)

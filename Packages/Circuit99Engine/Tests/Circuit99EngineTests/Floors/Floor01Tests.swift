@@ -8,7 +8,7 @@ final class Floor01Tests: XCTestCase {
         XCTAssertEqual(engine.floorDescriptors().count, 99)
         XCTAssertEqual(engine.floorDescriptors().first?.isAvailableInCurrentBuild, true)
 
-        for floorID in 2...10 {
+        for floorID in 9...10 {
             XCTAssertThrowsError(try engine.makeChallenge(floorID: floorID, seed: nil, preferCanonical: true)) { error in
                 XCTAssertEqual(error as? ChallengeEngineError, .floorNotImplemented(floorID))
             }

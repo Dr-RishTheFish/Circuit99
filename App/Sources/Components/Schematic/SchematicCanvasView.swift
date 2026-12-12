@@ -90,7 +90,10 @@ public struct SchematicCanvasView: View {
     private func componentOverlayLayer(in plotRect: CGRect) -> some View {
         ForEach(graph.components) { component in
             if let layout = graph.presentation.componentLayouts[component.id],
-               component.kind != .idealWire || layout.showUnknownBadge || layout.showCurrentArrow {
+               component.kind != .idealWire
+                || layout.showUnknownBadge
+                || layout.showCurrentArrow
+                || layout.displayValueOverride != nil {
                 let point = SchematicSymbolRenderer.project(layout.center, in: plotRect)
                 let label = accessibilityDescription(for: component, layout: layout)
 
@@ -156,6 +159,9 @@ public struct SchematicCanvasView: View {
         for component: CircuitComponent,
         layout: ComponentLayout
     ) -> String {
+        if let override = layout.displayValueOverride {
+            return override
+        }
         let name = component.label.isEmpty ? component.id.rawValue : component.label
         if layout.showUnknownBadge {
             return "\(name), unknown value"

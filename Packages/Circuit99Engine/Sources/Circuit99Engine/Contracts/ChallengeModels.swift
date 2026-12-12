@@ -84,6 +84,7 @@ public struct ChallengeStage: Identifiable, Equatable, Codable, Sendable {
     public let primaryButtonTitle: String
     public let editableComponentIDs: Set<ComponentID>
     public let lockedComponentIDs: Set<ComponentID>
+    public let entryOverrides: [ComponentID: ComponentOverride]
     public let usesNumericKeypad: Bool
     public let keypadUnit: EngineeringUnit?
     public let keypadAllowsSign: Bool
@@ -99,6 +100,7 @@ public struct ChallengeStage: Identifiable, Equatable, Codable, Sendable {
         primaryButtonTitle: String,
         editableComponentIDs: Set<ComponentID>,
         lockedComponentIDs: Set<ComponentID> = [],
+        entryOverrides: [ComponentID: ComponentOverride] = [:],
         usesNumericKeypad: Bool = false,
         keypadUnit: EngineeringUnit? = nil,
         keypadAllowsSign: Bool = true,
@@ -113,6 +115,7 @@ public struct ChallengeStage: Identifiable, Equatable, Codable, Sendable {
         self.primaryButtonTitle = primaryButtonTitle
         self.editableComponentIDs = editableComponentIDs
         self.lockedComponentIDs = lockedComponentIDs
+        self.entryOverrides = entryOverrides
         self.usesNumericKeypad = usesNumericKeypad
         self.keypadUnit = keypadUnit
         self.keypadAllowsSign = keypadAllowsSign

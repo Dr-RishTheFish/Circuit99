@@ -18,8 +18,8 @@ public enum SchematicSymbolRenderer: Sendable {
             return CGRect(origin: .zero, size: canvasSize)
         }
 
-        let horizontalMargin = max(28, canvasSize.width * 0.10)
-        let verticalMargin = max(24, canvasSize.height * 0.13)
+        let horizontalMargin = max(22, canvasSize.width * 0.075)
+        let verticalMargin = max(16, canvasSize.height * 0.085)
         let availableWidth = max(40, canvasSize.width - horizontalMargin * 2)
         let availableHeight = max(40, canvasSize.height - verticalMargin * 2)
 
@@ -96,6 +96,30 @@ public enum SchematicSymbolRenderer: Sendable {
             )
         }
 
+        if let branchGroupID = segment.branchGroupID {
+            let groupComponents = graph.components.filter { component in
+                graph.presentation.componentLayouts[component.id]?.branchGroupID == branchGroupID
+            }
+            if !groupComponents.isEmpty {
+                if groupComponents.contains(where: { lockedComponentIDs.contains($0.id) }) {
+                    return .energized
+                }
+                if isStaticAnalysis {
+                    return .staticNominal
+                }
+                switch solveResult {
+                case .solved(let solution):
+                    let anyEnergized = groupComponents.contains { solution.energizedComponents.contains($0.id) }
+                    return anyEnergized ? .energized : .inactive
+                case .openCircuit(let diagnostics):
+                    let anyEnergized = groupComponents.contains { diagnostics.energizedComponents.contains($0.id) }
+                    return anyEnergized ? .energized : .inactive
+                case .invalid, .none:
+                    return .staticNominal
+                }
+            }
+        }
+
         if isStaticAnalysis {
             return .staticNominal
         }
@@ -120,6 +144,36 @@ public enum SchematicSymbolRenderer: Sendable {
         }
     }
 
+    /// Subtle engineering blueprint grid behind the schematic canvas (`#7CE0BA` at `~0.035` opacity).
+    nonisolated public static func drawBlueprintGrid(
+        in context: inout GraphicsContext,
+        size: CGSize,
+        spacing: CGFloat = 20
+    ) {
+        guard size.width > spacing, size.height > spacing, spacing > 0 else { return }
+        var grid = Path()
+
+        var x = spacing
+        while x < size.width {
+            grid.move(to: CGPoint(x: x, y: 0))
+            grid.addLine(to: CGPoint(x: x, y: size.height))
+            x += spacing
+        }
+
+        var y = spacing
+        while y < size.height {
+            grid.move(to: CGPoint(x: 0, y: y))
+            grid.addLine(to: CGPoint(x: size.width, y: y))
+            y += spacing
+        }
+
+        context.stroke(
+            grid,
+            with: .color(ThemeTokens.signal.opacity(0.035)),
+            style: StrokeStyle(lineWidth: 0.5)
+        )
+    }
+
     // MARK: - Full Schematic Drawing Pass
 
     nonisolated public static func drawSchematic(
@@ -131,6 +185,7 @@ public enum SchematicSymbolRenderer: Sendable {
         lockedComponentIDs: Set<ComponentID>,
         selectedSlotID: ComponentID?
     ) -> (activeWirePaths: [Path], totalSuppliedPower: Double) {
+        drawBlueprintGrid(in: &context, size: size)
         let rect = plotRect(in: size)
         let presentation = graph.presentation
 
@@ -383,7 +438,7 @@ public enum SchematicSymbolRenderer: Sendable {
                 .font(.system(size: 14, weight: .medium, design: .default).monospacedDigit())
                 .foregroundStyle(textColor)
 
-            let offsetDistance: CGFloat = 20
+            let offsetDistance: CGFloat = 18
             let position: CGPoint
             let anchor: UnitPoint
             switch layout.labelAnchor {
@@ -394,10 +449,10 @@ public enum SchematicSymbolRenderer: Sendable {
                 position = CGPoint(x: center.x, y: center.y + offsetDistance)
                 anchor = .top
             case .left:
-                position = CGPoint(x: center.x - offsetDistance - 4, y: center.y)
+                position = CGPoint(x: center.x - offsetDistance - 2, y: center.y)
                 anchor = .trailing
             case .right:
-                position = CGPoint(x: center.x + offsetDistance + 4, y: center.y)
+                position = CGPoint(x: center.x + offsetDistance + 2, y: center.y)
                 anchor = .leading
             }
 
@@ -723,6 +778,9 @@ public enum SchematicSymbolRenderer: Sendable {
         for component: CircuitComponent,
         layout: ComponentLayout
     ) -> String? {
+        if let override = layout.displayValueOverride {
+            return override
+        }
         if layout.showUnknownBadge {
             return component.label.isEmpty ? "?" : "\(component.label) = ?"
         }
@@ -752,7 +810,7 @@ public enum SchematicSymbolRenderer: Sendable {
             return component.label.isEmpty ? stateText : "\(component.label) · \(stateText)"
 
         case .idealWire:
-            return nil
+            return component.label.isEmpty ? nil : component.label
         }
     }
 

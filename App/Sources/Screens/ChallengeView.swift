@@ -1,7 +1,7 @@
 import SwiftUI
 import Circuit99Engine
 
-/// Primary interactive engineering challenge screen matching `03-ohms-law.png` with adaptive SE/AX layout.
+/// Primary interactive engineering challenge screen supporting tuning, analysis, repair, and multi-stage modes.
 public struct ChallengeView: View {
     private let session: ChallengeSessionState
     private let preview: ChallengePreview
@@ -14,6 +14,10 @@ public struct ChallengeView: View {
     private let onApplyAssistedSolution: @MainActor () -> Void
     private let onRestart: @MainActor () -> Void
     private let onReturnToElevator: @MainActor () -> Void
+    private let onSelectSlot: @MainActor (ComponentID?) -> Void
+    private let onAssignSlotOption: @MainActor (ComponentID, SlotPartOption) -> Void
+    private let onNumericalInputChange: @MainActor (String) -> Void
+    private let onKeyTapFeedback: (@MainActor () -> Void)?
 
     public init(
         session: ChallengeSessionState,
@@ -26,7 +30,11 @@ public struct ChallengeView: View {
         onRevealNextHint: @escaping @MainActor () -> Void,
         onApplyAssistedSolution: @escaping @MainActor () -> Void,
         onRestart: @escaping @MainActor () -> Void,
-        onReturnToElevator: @escaping @MainActor () -> Void
+        onReturnToElevator: @escaping @MainActor () -> Void,
+        onSelectSlot: @escaping @MainActor (ComponentID?) -> Void = { _ in },
+        onAssignSlotOption: @escaping @MainActor (ComponentID, SlotPartOption) -> Void = { _, _ in },
+        onNumericalInputChange: @escaping @MainActor (String) -> Void = { _ in },
+        onKeyTapFeedback: (@MainActor () -> Void)? = nil
     ) {
         self.session = session
         self.preview = preview
@@ -39,6 +47,10 @@ public struct ChallengeView: View {
         self.onApplyAssistedSolution = onApplyAssistedSolution
         self.onRestart = onRestart
         self.onReturnToElevator = onReturnToElevator
+        self.onSelectSlot = onSelectSlot
+        self.onAssignSlotOption = onAssignSlotOption
+        self.onNumericalInputChange = onNumericalInputChange
+        self.onKeyTapFeedback = onKeyTapFeedback
     }
 
     private var paddedFloorLabel: String {
@@ -58,6 +70,47 @@ public struct ChallengeView: View {
         return result
     }
 
+    private var editableSlots: [(component: CircuitComponent, spec: SlotSpec)] {
+        var result: [(component: CircuitComponent, spec: SlotSpec)] = []
+        for component in preview.effectiveGraph.components {
+            guard session.currentStage.editableComponentIDs.contains(component.id),
+                  case .replaceableSlot(let spec) = component.interactionRole
+            else {
+                continue
+            }
+            result.append((component, spec))
+        }
+        return result
+    }
+
+    private var activeSlot: (component: CircuitComponent, spec: SlotSpec)? {
+        if let selectedID = session.workingState.selectedSlotID,
+           let matched = editableSlots.first(where: { $0.component.id == selectedID }) {
+            return matched
+        }
+        if editableSlots.count == 1 {
+            return editableSlots[0]
+        }
+        return nil
+    }
+
+    private var resolvedKeypadUnit: EngineeringUnit {
+        if let unit = session.currentStage.keypadUnit {
+            return unit
+        }
+        if case .numericalAnswer(let spec) = session.currentStage.validationPolicy {
+            return spec.unit
+        }
+        return .ohm
+    }
+
+    private var roundingInstruction: String? {
+        if case .numericalAnswer(let spec) = session.currentStage.validationPolicy {
+            return spec.roundingInstruction
+        }
+        return nil
+    }
+
     public var body: some View {
         ZStack {
             CircuitBackdropView(kind: .gameplay)
@@ -68,7 +121,7 @@ public struct ChallengeView: View {
                     .padding(.top, ThemeTokens.spacingXS)
 
                 GeometryReader { geometry in
-                    let schematicCap = min(245, max(165, geometry.size.height * 0.36))
+                    let schematicCap = resolvedSchematicMaxHeight(for: geometry.size.height)
 
                     ViewThatFits(in: .vertical) {
                         challengeBodyContent(schematicMaxHeight: schematicCap, isScrollable: false)
@@ -76,13 +129,25 @@ public struct ChallengeView: View {
 
                         ScrollView(showsIndicators: false) {
                             challengeBodyContent(schematicMaxHeight: schematicCap, isScrollable: true)
-                                .padding(.bottom, ThemeTokens.spacingLG)
+                                .padding(.bottom, ThemeTokens.spacingSM)
                         }
                     }
                     .padding(.horizontal, ThemeTokens.outerPadding)
                 }
+
+                bottomActionDock
             }
         }
+    }
+
+    private func resolvedSchematicMaxHeight(for workspaceHeight: CGFloat) -> CGFloat {
+        if session.currentStage.usesNumericKeypad {
+            return min(215, max(145, workspaceHeight * 0.34))
+        }
+        if adjustableSliders.count > 1 {
+            return min(230, max(150, workspaceHeight * 0.36))
+        }
+        return min(265, max(165, workspaceHeight * 0.44))
     }
 
     private var topUtilityRow: some View {
@@ -137,26 +202,60 @@ public struct ChallengeView: View {
         }
     }
 
+    private var bottomActionDock: some View {
+        VStack(spacing: 0) {
+            Rectangle()
+                .fill(ThemeTokens.mutedBrass.opacity(0.14))
+                .frame(height: 1)
+
+            Button(action: onSubmit) {
+                Text(session.currentStage.primaryButtonTitle)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PrimaryActionButtonStyle())
+            .padding(.horizontal, ThemeTokens.outerPadding)
+            .padding(.top, ThemeTokens.spacingXS)
+            .padding(.bottom, ThemeTokens.spacingSM)
+            .accessibilityIdentifier("challenge.primaryActionButton")
+        }
+        .background(ThemeTokens.gameplayBackground.opacity(0.96))
+    }
+
+    private var slotTapHandler: (@MainActor (ComponentID) -> Void)? {
+        guard !editableSlots.isEmpty else { return nil }
+        let selectAction = onSelectSlot
+        return { componentID in
+            selectAction(componentID)
+        }
+    }
+
     @ViewBuilder
     private func challengeBodyContent(schematicMaxHeight: CGFloat, isScrollable: Bool) -> some View {
-        VStack(spacing: ThemeTokens.spacingSM) {
-            heroHeader
-                .padding(.top, ThemeTokens.spacingXS)
-
-            if !isScrollable {
-                Spacer(minLength: 4)
+        VStack(spacing: ThemeTokens.spacingXS) {
+            if session.instance.stages.count > 1 {
+                StageProgressHeaderView(
+                    currentStageIndex: session.currentStageIndex,
+                    totalStages: session.instance.stages.count,
+                    stageTitle: session.currentStage.title,
+                    completedStageIndices: session.completedStageIndices
+                )
+                .padding(.top, 2)
             }
+
+            heroHeader
+                .padding(.top, session.instance.stages.count > 1 ? 2 : ThemeTokens.spacingXS)
 
             SchematicCanvasView(
                 graph: preview.effectiveGraph,
                 solveResult: preview.solveResult,
                 isStaticAnalysis: session.instance.mode == .analysis,
-                selectedSlotID: session.workingState.selectedSlotID,
+                selectedSlotID: activeSlot?.component.id ?? session.workingState.selectedSlotID,
                 lockedComponentIDs: session.workingState.lockedComponentIDs,
-                reduceMotion: reduceMotion
+                reduceMotion: reduceMotion,
+                onSelectComponent: slotTapHandler
             )
             .frame(maxHeight: schematicMaxHeight)
-            .frame(minHeight: 155)
+            .frame(minHeight: 145)
 
             if !preview.liveMeasurements.isEmpty {
                 liveMeasurementsRow
@@ -164,6 +263,7 @@ public struct ChallengeView: View {
 
             if let feedback = session.lastFeedback {
                 DiagnosticBannerView(feedback: feedback)
+                    .transition(.opacity)
             }
 
             EngineersNotesDrawer(
@@ -179,42 +279,82 @@ public struct ChallengeView: View {
             )
 
             if !isScrollable {
-                Spacer(minLength: 4)
+                Spacer(minLength: 2)
             }
 
-            if !adjustableSliders.isEmpty {
-                VStack(spacing: ThemeTokens.spacingSM) {
-                    ForEach(adjustableSliders, id: \.component.id) { item in
-                        PrecisionSliderView(
-                            spec: item.spec,
-                            value: sliderCurrentValue(for: item.component, spec: item.spec),
-                            isEnabled: !session.isCompleted,
-                            onChange: { newValue in
-                                onSliderChange(item.component.id, newValue)
-                            }
-                        )
-                        .accessibilityIdentifier(
-                            item.index == 0
-                                ? "challenge.resistanceSlider"
-                                : "challenge.slider.\(item.component.id.rawValue)"
-                        )
-                    }
+            stageInputControls
+                .padding(.bottom, isScrollable ? 0 : ThemeTokens.spacingXS)
+        }
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: session.lastFeedback)
+    }
+
+    @ViewBuilder
+    private var stageInputControls: some View {
+        if session.currentStage.usesNumericKeypad {
+            InstrumentKeypadView(
+                input: session.workingState.numericalInput,
+                unit: resolvedKeypadUnit,
+                allowsSign: session.currentStage.keypadAllowsSign,
+                isEnabled: !session.isCompleted,
+                roundingHint: roundingInstruction,
+                onInputChange: onNumericalInputChange,
+                onKeyTapFeedback: onKeyTapFeedback
+            )
+        }
+
+        if !adjustableSliders.isEmpty {
+            VStack(spacing: adjustableSliders.count > 1 ? ThemeTokens.spacingXS : ThemeTokens.spacingSM) {
+                ForEach(adjustableSliders, id: \.component.id) { item in
+                    PrecisionSliderView(
+                        spec: item.spec,
+                        value: sliderCurrentValue(for: item.component, spec: item.spec),
+                        isEnabled: !session.isCompleted,
+                        compactSpacing: adjustableSliders.count > 1,
+                        onChange: { newValue in
+                            onSliderChange(item.component.id, newValue)
+                        }
+                    )
+                    .accessibilityIdentifier(
+                        item.index == 0
+                            ? "challenge.resistanceSlider"
+                            : "challenge.slider.\(item.component.id.rawValue)"
+                    )
                 }
             }
+        }
 
-            Button(action: onSubmit) {
-                Text(session.currentStage.primaryButtonTitle)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(PrimaryActionButtonStyle())
-            .padding(.top, 2)
-            .padding(.bottom, isScrollable ? 0 : ThemeTokens.spacingMD)
-            .accessibilityIdentifier("challenge.primaryActionButton")
+        if let slot = activeSlot {
+            let selectedOptionID = slot.spec.availableOptions.first { option in
+                option.kind == slot.component.kind && option.faultState == slot.component.faultState
+            }?.id
+
+            ComponentTrayView(
+                slotLabel: slot.spec.slotLabel,
+                options: slot.spec.availableOptions,
+                selectedOptionID: selectedOptionID,
+                isEnabled: !session.isCompleted,
+                onSelectOption: { option in
+                    onAssignSlotOption(slot.component.id, option)
+                }
+            )
+        } else if editableSlots.count > 1 {
+            Text("Tap a schematic slot above to inspect and replace a part.")
+                .circuitTypography(.subheadline)
+                .foregroundStyle(ThemeTokens.secondaryText)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, ThemeTokens.spacingMD)
+                .padding(.vertical, ThemeTokens.spacingSM)
+                .brassCardSurface(
+                    fillColor: ThemeTokens.gameplayCardSurface,
+                    borderColor: ThemeTokens.mutedBrass.opacity(0.35)
+                )
+                .accessibilityIdentifier("challenge.slotSelectionPrompt")
         }
     }
 
     private var heroHeader: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 4) {
             Text(session.instance.topicTitle.uppercased())
                 .circuitTypography(.screenTitle)
                 .foregroundStyle(ThemeTokens.cream)
@@ -232,33 +372,34 @@ public struct ChallengeView: View {
     }
 
     private var liveMeasurementsRow: some View {
-        HStack(spacing: ThemeTokens.spacingSM) {
+        let isSingle = preview.liveMeasurements.count == 1
+        return HStack(spacing: isSingle ? ThemeTokens.spacingSM : 6) {
             ForEach(preview.liveMeasurements) { measurement in
                 let valueWithUnit = measurement.formattedValue.hasSuffix(measurement.unit.rawValue)
                     ? measurement.formattedValue
                     : "\(measurement.formattedValue) \(measurement.unit.rawValue)"
 
                 Text("\(measurement.label) = \(valueWithUnit)")
-                    .circuitTypography(.monospacedReadout)
+                    .circuitTypography(isSingle ? .monospacedReadout : .monospacedValue)
                     .foregroundStyle(ThemeTokens.signal)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 9)
+                    .minimumScaleFactor(isSingle ? 0.8 : 0.72)
+                    .padding(.horizontal, isSingle ? 22 : 10)
+                    .padding(.vertical, isSingle ? 9 : 7)
                     .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: isSingle ? 14 : 10, style: .continuous)
                             .fill(ThemeTokens.gameplayBackground.opacity(0.95))
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .strokeBorder(ThemeTokens.signal.opacity(0.88), lineWidth: 1.5)
+                        RoundedRectangle(cornerRadius: isSingle ? 14 : 10, style: .continuous)
+                            .strokeBorder(ThemeTokens.signal.opacity(0.88), lineWidth: isSingle ? 1.5 : 1.2)
                     )
-                    .shadow(color: ThemeTokens.signal.opacity(0.18), radius: 8)
+                    .shadow(color: ThemeTokens.signal.opacity(0.18), radius: isSingle ? 8 : 4)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(measurement.label) = \(valueWithUnit)")
                     .accessibilityValue("\(measurement.formattedValue) \(measurement.unit.accessibilityName)")
                     .accessibilityIdentifier(
-                        preview.liveMeasurements.count == 1
+                        isSingle
                             ? "challenge.liveReadoutPill"
                             : "challenge.liveReadoutPill.\(measurement.id)"
                     )

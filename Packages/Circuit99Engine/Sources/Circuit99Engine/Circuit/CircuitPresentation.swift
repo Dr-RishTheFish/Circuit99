@@ -57,6 +57,7 @@ public struct ComponentLayout: Equatable, Codable, Sendable {
     public let branchGroupID: String?
     public let showUnknownBadge: Bool
     public let hideNominalValue: Bool
+    public let displayValueOverride: String?
 
     public init(
         center: SchematicPoint,
@@ -68,7 +69,8 @@ public struct ComponentLayout: Equatable, Codable, Sendable {
         currentArrowDirection: ArrowDirection? = nil,
         branchGroupID: String? = nil,
         showUnknownBadge: Bool = false,
-        hideNominalValue: Bool = false
+        hideNominalValue: Bool = false,
+        displayValueOverride: String? = nil
     ) {
         self.center = center
         self.span = span
@@ -80,6 +82,7 @@ public struct ComponentLayout: Equatable, Codable, Sendable {
         self.branchGroupID = branchGroupID
         self.showUnknownBadge = showUnknownBadge
         self.hideNominalValue = hideNominalValue
+        self.displayValueOverride = displayValueOverride
     }
 }
 

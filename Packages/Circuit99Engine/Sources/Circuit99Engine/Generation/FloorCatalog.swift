@@ -4,13 +4,13 @@ public enum FloorCatalog {
     public static let descriptors: [FloorDescriptor] = {
         let prototypeSpecs: [(Int, String, String, ChallengeMode, Bool)] = [
             (1, "OHM'S LAW", "Ohm's Law", .tuning, true),
-            (2, "SERIES CIRCUITS", "Series Circuits", .analysis, false),
-            (3, "PARALLEL CIRCUITS", "Parallel Circuits", .analysis, false),
-            (4, "ELECTRICAL POWER", "Electrical Power", .tuning, false),
-            (5, "VOLTAGE DIVIDER", "Voltage Divider", .tuning, false),
-            (6, "KIRCHHOFF'S CURRENT LAW", "KCL", .analysis, false),
-            (7, "KIRCHHOFF'S VOLTAGE LAW", "KVL", .analysis, false),
-            (8, "MIXED CIRCUITS", "Mixed Circuits", .analysis, false),
+            (2, "SERIES CIRCUITS", "Series Circuits", .analysis, true),
+            (3, "PARALLEL CIRCUITS", "Parallel Circuits", .analysis, true),
+            (4, "ELECTRICAL POWER", "Electrical Power", .tuning, true),
+            (5, "VOLTAGE DIVIDER", "Voltage Divider", .tuning, true),
+            (6, "KIRCHHOFF'S CURRENT LAW", "KCL", .analysis, true),
+            (7, "KIRCHHOFF'S VOLTAGE LAW", "KVL", .analysis, true),
+            (8, "MIXED CIRCUITS", "Mixed Circuits", .analysis, true),
             (9, "CIRCUIT REPAIR", "Circuit Repair", .repair, false),
             (10, "RESTORE THE WORKSHOP", "Restore the Workshop", .multiStage, false)
         ]

@@ -310,98 +310,98 @@ public enum Floor08MixedCircuits {
 
             presentation = CircuitPresentation(
                 nodePositions: [
-                    nInID: SchematicPoint(x: 0.18, y: 0.22),
-                    nMidID: SchematicPoint(x: 0.56, y: 0.22),
-                    .ground: SchematicPoint(x: 0.56, y: 0.78)
+                    nInID: SchematicPoint(x: 0.12, y: 0.22),
+                    nMidID: SchematicPoint(x: 0.46, y: 0.22),
+                    .ground: SchematicPoint(x: 0.46, y: 0.78)
                 ],
                 wireSegments: [
                     WireSegment(
                         id: "wire-vs-to-r1",
                         points: [
-                            SchematicPoint(x: 0.18, y: 0.36),
-                            SchematicPoint(x: 0.18, y: 0.22),
-                            SchematicPoint(x: 0.26, y: 0.22)
+                            SchematicPoint(x: 0.12, y: 0.36),
+                            SchematicPoint(x: 0.12, y: 0.22),
+                            SchematicPoint(x: 0.20, y: 0.22)
                         ],
                         associatedComponentID: resistor1ID
                     ),
                     WireSegment(
                         id: "wire-r1-to-parallel",
                         points: [
-                            SchematicPoint(x: 0.48, y: 0.22),
-                            SchematicPoint(x: 0.80, y: 0.22),
-                            SchematicPoint(x: 0.80, y: 0.35)
+                            SchematicPoint(x: 0.38, y: 0.22),
+                            SchematicPoint(x: 0.83, y: 0.22),
+                            SchematicPoint(x: 0.83, y: 0.35)
                         ],
                         associatedComponentID: resistor3ID
                     ),
                     WireSegment(
                         id: "wire-r2-top",
                         points: [
-                            SchematicPoint(x: 0.56, y: 0.22),
-                            SchematicPoint(x: 0.56, y: 0.35)
+                            SchematicPoint(x: 0.46, y: 0.22),
+                            SchematicPoint(x: 0.46, y: 0.35)
                         ],
                         associatedComponentID: resistor2ID
                     ),
                     WireSegment(
                         id: "wire-r2-bottom",
                         points: [
-                            SchematicPoint(x: 0.56, y: 0.65),
-                            SchematicPoint(x: 0.56, y: 0.78)
+                            SchematicPoint(x: 0.46, y: 0.65),
+                            SchematicPoint(x: 0.46, y: 0.78)
                         ],
                         associatedComponentID: resistor2ID
                     ),
                     WireSegment(
                         id: "wire-bottom-rail",
                         points: [
-                            SchematicPoint(x: 0.80, y: 0.65),
-                            SchematicPoint(x: 0.80, y: 0.78),
-                            SchematicPoint(x: 0.18, y: 0.78),
-                            SchematicPoint(x: 0.18, y: 0.64)
+                            SchematicPoint(x: 0.83, y: 0.65),
+                            SchematicPoint(x: 0.83, y: 0.78),
+                            SchematicPoint(x: 0.12, y: 0.78),
+                            SchematicPoint(x: 0.12, y: 0.64)
                         ],
                         associatedComponentID: resistor3ID
                     )
                 ],
                 componentLayouts: [
                     sourceID: ComponentLayout(
-                        center: SchematicPoint(x: 0.18, y: 0.50),
+                        center: SchematicPoint(x: 0.12, y: 0.50),
                         span: 0.28,
                         orientation: .vertical,
                         labelAnchor: .left,
                         showPolarityMarkers: true
                     ),
                     resistor1ID: ComponentLayout(
-                        center: SchematicPoint(x: 0.37, y: 0.22),
-                        span: 0.22,
+                        center: SchematicPoint(x: 0.29, y: 0.22),
+                        span: 0.18,
                         orientation: .horizontal,
                         labelAnchor: .top
                     ),
                     resistor2ID: ComponentLayout(
-                        center: SchematicPoint(x: 0.56, y: 0.50),
+                        center: SchematicPoint(x: 0.46, y: 0.50),
                         span: 0.30,
                         orientation: .vertical,
-                        labelAnchor: .left
+                        labelAnchor: .right
                     ),
                     resistor3ID: ComponentLayout(
-                        center: SchematicPoint(x: 0.80, y: 0.50),
+                        center: SchematicPoint(x: 0.83, y: 0.50),
                         span: 0.30,
                         orientation: .vertical,
                         labelAnchor: .right
                     )
                 ],
                 junctionPoints: [
-                    SchematicPoint(x: 0.56, y: 0.22),
-                    SchematicPoint(x: 0.56, y: 0.78)
+                    SchematicPoint(x: 0.46, y: 0.22),
+                    SchematicPoint(x: 0.46, y: 0.78)
                 ],
                 annotations: [
                     SchematicAnnotation(
                         id: "req-label",
                         text: "R_eq",
-                        position: SchematicPoint(x: 0.34, y: 0.60),
+                        position: SchematicPoint(x: 0.30, y: 0.48),
                         style: .nodeLabel
                     ),
                     SchematicAnnotation(
                         id: "req-badge",
                         text: "?",
-                        position: SchematicPoint(x: 0.34, y: 0.69),
+                        position: SchematicPoint(x: 0.30, y: 0.59),
                         style: .targetBadge
                     )
                 ]
@@ -463,17 +463,17 @@ public enum Floor08MixedCircuits {
 
             presentation = CircuitPresentation(
                 nodePositions: [
-                    nInID: SchematicPoint(x: 0.50, y: 0.22),
+                    nInID: SchematicPoint(x: 0.52, y: 0.22),
                     nMidID: SchematicPoint(x: 0.82, y: 0.22),
-                    .ground: SchematicPoint(x: 0.50, y: 0.78)
+                    .ground: SchematicPoint(x: 0.52, y: 0.78)
                 ],
                 wireSegments: [
                     WireSegment(
                         id: "wire-vs-to-r1",
                         points: [
-                            SchematicPoint(x: 0.18, y: 0.36),
-                            SchematicPoint(x: 0.18, y: 0.22),
-                            SchematicPoint(x: 0.55, y: 0.22)
+                            SchematicPoint(x: 0.16, y: 0.36),
+                            SchematicPoint(x: 0.16, y: 0.22),
+                            SchematicPoint(x: 0.57, y: 0.22)
                         ],
                         associatedComponentID: resistor3ID
                     ),
@@ -489,16 +489,16 @@ public enum Floor08MixedCircuits {
                     WireSegment(
                         id: "wire-r3-top",
                         points: [
-                            SchematicPoint(x: 0.50, y: 0.22),
-                            SchematicPoint(x: 0.50, y: 0.35)
+                            SchematicPoint(x: 0.52, y: 0.22),
+                            SchematicPoint(x: 0.52, y: 0.35)
                         ],
                         associatedComponentID: resistor3ID
                     ),
                     WireSegment(
                         id: "wire-r3-bottom",
                         points: [
-                            SchematicPoint(x: 0.50, y: 0.65),
-                            SchematicPoint(x: 0.50, y: 0.78)
+                            SchematicPoint(x: 0.52, y: 0.65),
+                            SchematicPoint(x: 0.52, y: 0.78)
                         ],
                         associatedComponentID: resistor3ID
                     ),
@@ -507,29 +507,29 @@ public enum Floor08MixedCircuits {
                         points: [
                             SchematicPoint(x: 0.82, y: 0.65),
                             SchematicPoint(x: 0.82, y: 0.78),
-                            SchematicPoint(x: 0.18, y: 0.78),
-                            SchematicPoint(x: 0.18, y: 0.64)
+                            SchematicPoint(x: 0.16, y: 0.78),
+                            SchematicPoint(x: 0.16, y: 0.64)
                         ],
                         associatedComponentID: resistor2ID
                     )
                 ],
                 componentLayouts: [
                     sourceID: ComponentLayout(
-                        center: SchematicPoint(x: 0.18, y: 0.50),
+                        center: SchematicPoint(x: 0.16, y: 0.50),
                         span: 0.28,
                         orientation: .vertical,
                         labelAnchor: .left,
                         showPolarityMarkers: true
                     ),
                     resistor3ID: ComponentLayout(
-                        center: SchematicPoint(x: 0.50, y: 0.50),
+                        center: SchematicPoint(x: 0.52, y: 0.50),
                         span: 0.30,
                         orientation: .vertical,
                         labelAnchor: .left
                     ),
                     resistor1ID: ComponentLayout(
-                        center: SchematicPoint(x: 0.66, y: 0.22),
-                        span: 0.22,
+                        center: SchematicPoint(x: 0.67, y: 0.22),
+                        span: 0.20,
                         orientation: .horizontal,
                         labelAnchor: .top
                     ),
@@ -541,20 +541,20 @@ public enum Floor08MixedCircuits {
                     )
                 ],
                 junctionPoints: [
-                    SchematicPoint(x: 0.50, y: 0.22),
-                    SchematicPoint(x: 0.50, y: 0.78)
+                    SchematicPoint(x: 0.52, y: 0.22),
+                    SchematicPoint(x: 0.52, y: 0.78)
                 ],
                 annotations: [
                     SchematicAnnotation(
                         id: "req-label",
                         text: "R_eq",
-                        position: SchematicPoint(x: 0.66, y: 0.45),
+                        position: SchematicPoint(x: 0.67, y: 0.45),
                         style: .nodeLabel
                     ),
                     SchematicAnnotation(
                         id: "req-badge",
                         text: "?",
-                        position: SchematicPoint(x: 0.66, y: 0.56),
+                        position: SchematicPoint(x: 0.67, y: 0.56),
                         style: .targetBadge
                     )
                 ]

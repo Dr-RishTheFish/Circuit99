@@ -272,26 +272,26 @@ public enum Floor06KCL {
 
             switch branch.slot {
             case .left:
-                stubPoint = SchematicPoint(x: 0.14, y: 0.50)
-                center = SchematicPoint(x: 0.32, y: 0.50)
+                stubPoint = SchematicPoint(x: 0.10, y: 0.50)
+                center = SchematicPoint(x: 0.25, y: 0.50)
                 orientation = .horizontal
                 labelAnchor = .bottom
                 spokeWirePoints = [stubPoint, SchematicPoint(x: 0.50, y: 0.50)]
                 groundTickPoints = [
-                    [SchematicPoint(x: 0.14, y: 0.45), SchematicPoint(x: 0.14, y: 0.55)],
-                    [SchematicPoint(x: 0.115, y: 0.465), SchematicPoint(x: 0.115, y: 0.535)],
-                    [SchematicPoint(x: 0.09, y: 0.48), SchematicPoint(x: 0.09, y: 0.52)]
+                    [SchematicPoint(x: 0.10, y: 0.45), SchematicPoint(x: 0.10, y: 0.55)],
+                    [SchematicPoint(x: 0.075, y: 0.465), SchematicPoint(x: 0.075, y: 0.535)],
+                    [SchematicPoint(x: 0.05, y: 0.48), SchematicPoint(x: 0.05, y: 0.52)]
                 ]
             case .right:
-                stubPoint = SchematicPoint(x: 0.86, y: 0.50)
-                center = SchematicPoint(x: 0.68, y: 0.50)
+                stubPoint = SchematicPoint(x: 0.90, y: 0.50)
+                center = SchematicPoint(x: 0.75, y: 0.50)
                 orientation = .horizontal
                 labelAnchor = .top
                 spokeWirePoints = [SchematicPoint(x: 0.50, y: 0.50), stubPoint]
                 groundTickPoints = [
-                    [SchematicPoint(x: 0.86, y: 0.45), SchematicPoint(x: 0.86, y: 0.55)],
-                    [SchematicPoint(x: 0.885, y: 0.465), SchematicPoint(x: 0.885, y: 0.535)],
-                    [SchematicPoint(x: 0.91, y: 0.48), SchematicPoint(x: 0.91, y: 0.52)]
+                    [SchematicPoint(x: 0.90, y: 0.45), SchematicPoint(x: 0.90, y: 0.55)],
+                    [SchematicPoint(x: 0.925, y: 0.465), SchematicPoint(x: 0.925, y: 0.535)],
+                    [SchematicPoint(x: 0.95, y: 0.48), SchematicPoint(x: 0.95, y: 0.52)]
                 ]
             case .top:
                 stubPoint = SchematicPoint(x: 0.50, y: 0.12)
@@ -455,7 +455,7 @@ public enum Floor06KCL {
                 SchematicAnnotation(
                     id: "label-junction",
                     text: "nJ",
-                    position: SchematicPoint(x: 0.56, y: 0.44),
+                    position: SchematicPoint(x: 0.54, y: 0.43),
                     style: .nodeLabel
                 )
             ]

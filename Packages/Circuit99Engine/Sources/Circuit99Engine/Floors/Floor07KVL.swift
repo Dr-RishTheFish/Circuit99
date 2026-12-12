@@ -221,36 +221,36 @@ public enum Floor07KVL {
 
         let presentation = CircuitPresentation(
             nodePositions: [
-                .ground: SchematicPoint(x: 0.18, y: 0.78),
-                node1ID: SchematicPoint(x: 0.18, y: 0.22),
-                node2ID: SchematicPoint(x: 0.82, y: 0.22),
-                node3ID: SchematicPoint(x: 0.82, y: 0.78)
+                .ground: SchematicPoint(x: 0.25, y: 0.78),
+                node1ID: SchematicPoint(x: 0.25, y: 0.22),
+                node2ID: SchematicPoint(x: 0.87, y: 0.22),
+                node3ID: SchematicPoint(x: 0.87, y: 0.78)
             ],
             wireSegments: [
                 WireSegment(
                     id: "wire-left",
-                    points: [SchematicPoint(x: 0.18, y: 0.78), SchematicPoint(x: 0.18, y: 0.22)],
+                    points: [SchematicPoint(x: 0.25, y: 0.78), SchematicPoint(x: 0.25, y: 0.22)],
                     associatedComponentID: sourceID
                 ),
                 WireSegment(
                     id: "wire-top",
-                    points: [SchematicPoint(x: 0.18, y: 0.22), SchematicPoint(x: 0.82, y: 0.22)],
+                    points: [SchematicPoint(x: 0.25, y: 0.22), SchematicPoint(x: 0.87, y: 0.22)],
                     associatedComponentID: resistor1ID
                 ),
                 WireSegment(
                     id: "wire-right",
-                    points: [SchematicPoint(x: 0.82, y: 0.22), SchematicPoint(x: 0.82, y: 0.78)],
+                    points: [SchematicPoint(x: 0.87, y: 0.22), SchematicPoint(x: 0.87, y: 0.78)],
                     associatedComponentID: resistor2ID
                 ),
                 WireSegment(
                     id: "wire-bottom",
-                    points: [SchematicPoint(x: 0.82, y: 0.78), SchematicPoint(x: 0.18, y: 0.78)],
+                    points: [SchematicPoint(x: 0.87, y: 0.78), SchematicPoint(x: 0.25, y: 0.78)],
                     associatedComponentID: unknownResistorID
                 )
             ],
             componentLayouts: [
                 sourceID: ComponentLayout(
-                    center: SchematicPoint(x: 0.18, y: 0.50),
+                    center: SchematicPoint(x: 0.25, y: 0.50),
                     span: 0.30,
                     orientation: .vertical,
                     labelAnchor: .left,
@@ -258,15 +258,15 @@ public enum Floor07KVL {
                     displayValueOverride: "V_s = \(sourceVolts) V"
                 ),
                 resistor1ID: ComponentLayout(
-                    center: SchematicPoint(x: 0.50, y: 0.22),
-                    span: 0.32,
+                    center: SchematicPoint(x: 0.56, y: 0.22),
+                    span: 0.28,
                     orientation: .horizontal,
                     labelAnchor: .top,
                     hideNominalValue: true,
                     displayValueOverride: "V₁ = \(v1Drop) V"
                 ),
                 resistor2ID: ComponentLayout(
-                    center: SchematicPoint(x: 0.82, y: 0.50),
+                    center: SchematicPoint(x: 0.87, y: 0.50),
                     span: 0.30,
                     orientation: .vertical,
                     labelAnchor: .right,
@@ -274,8 +274,8 @@ public enum Floor07KVL {
                     displayValueOverride: "V₂ = \(v2Drop) V"
                 ),
                 unknownResistorID: ComponentLayout(
-                    center: SchematicPoint(x: 0.50, y: 0.78),
-                    span: 0.32,
+                    center: SchematicPoint(x: 0.56, y: 0.78),
+                    span: 0.28,
                     orientation: .horizontal,
                     labelAnchor: .bottom,
                     showUnknownBadge: true,
@@ -289,39 +289,39 @@ public enum Floor07KVL {
                 SchematicAnnotation(
                     id: "pol-r1-plus",
                     text: "+",
-                    position: SchematicPoint(x: 0.33, y: 0.30),
+                    position: SchematicPoint(x: 0.39, y: 0.30),
                     style: .polarityPlus
                 ),
                 SchematicAnnotation(
                     id: "pol-r1-minus",
                     text: "−",
-                    position: SchematicPoint(x: 0.67, y: 0.30),
+                    position: SchematicPoint(x: 0.73, y: 0.30),
                     style: .polarityMinus
                 ),
                 // R2 (+ on top n2 side, − on bottom n3 side)
                 SchematicAnnotation(
                     id: "pol-r2-plus",
                     text: "+",
-                    position: SchematicPoint(x: 0.74, y: 0.33),
+                    position: SchematicPoint(x: 0.79, y: 0.33),
                     style: .polarityPlus
                 ),
                 SchematicAnnotation(
                     id: "pol-r2-minus",
                     text: "−",
-                    position: SchematicPoint(x: 0.74, y: 0.67),
+                    position: SchematicPoint(x: 0.79, y: 0.67),
                     style: .polarityMinus
                 ),
                 // V_x (right side is n3, left side is gnd)
                 SchematicAnnotation(
                     id: "pol-vx-right",
                     text: vxRightText,
-                    position: SchematicPoint(x: 0.67, y: 0.70),
+                    position: SchematicPoint(x: 0.73, y: 0.70),
                     style: vxRightStyle
                 ),
                 SchematicAnnotation(
                     id: "pol-vx-left",
                     text: vxLeftText,
-                    position: SchematicPoint(x: 0.33, y: 0.70),
+                    position: SchematicPoint(x: 0.39, y: 0.70),
                     style: vxLeftStyle
                 )
             ]

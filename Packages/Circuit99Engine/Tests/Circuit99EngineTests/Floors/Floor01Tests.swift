@@ -4,14 +4,11 @@ import XCTest
 final class Floor01Tests: XCTestCase {
     private let engine = DCChallengeEngine()
 
-    func testFloorRoutingErrorsForUnimplementedAndInvalidFloors() {
+    func testFloorRoutingErrorsForInvalidFloorsAndAllPrototypeFloorsAvailable() throws {
         XCTAssertEqual(engine.floorDescriptors().count, 99)
-        XCTAssertEqual(engine.floorDescriptors().first?.isAvailableInCurrentBuild, true)
-
-        for floorID in 9...10 {
-            XCTAssertThrowsError(try engine.makeChallenge(floorID: floorID, seed: nil, preferCanonical: true)) { error in
-                XCTAssertEqual(error as? ChallengeEngineError, .floorNotImplemented(floorID))
-            }
+        for floorID in 1...10 {
+            XCTAssertEqual(engine.floorDescriptors()[floorID - 1].isAvailableInCurrentBuild, true)
+            _ = try engine.makeChallenge(floorID: floorID, seed: nil, preferCanonical: true)
         }
 
         for invalidID in [-1, 0, 11, 42, 99, 100] {

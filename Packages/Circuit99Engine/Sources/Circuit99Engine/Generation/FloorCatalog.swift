@@ -11,8 +11,8 @@ public enum FloorCatalog {
             (6, "KIRCHHOFF'S CURRENT LAW", "KCL", .analysis, true),
             (7, "KIRCHHOFF'S VOLTAGE LAW", "KVL", .analysis, true),
             (8, "MIXED CIRCUITS", "Mixed Circuits", .analysis, true),
-            (9, "CIRCUIT REPAIR", "Circuit Repair", .repair, false),
-            (10, "RESTORE THE WORKSHOP", "Restore the Workshop", .multiStage, false)
+            (9, "CIRCUIT REPAIR", "Circuit Repair", .repair, true),
+            (10, "RESTORE THE WORKSHOP", "Restore the Workshop", .multiStage, true)
         ]
 
         var result = prototypeSpecs.map { id, title, topic, mode, available in

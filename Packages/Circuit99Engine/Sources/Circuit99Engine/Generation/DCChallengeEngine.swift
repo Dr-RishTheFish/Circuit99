@@ -34,8 +34,10 @@ public struct DCChallengeEngine: ChallengeEngine, Sendable {
             return Floor07KVL.makeChallenge(seed: seed, preferCanonical: preferCanonical)
         case 8:
             return Floor08MixedCircuits.makeChallenge(seed: seed, preferCanonical: preferCanonical)
-        case 9...10:
-            throw ChallengeEngineError.floorNotImplemented(floorID)
+        case 9:
+            return Floor09CircuitRepair.makeChallenge(seed: seed, preferCanonical: preferCanonical)
+        case 10:
+            return Floor10RestoreWorkshop.makeChallenge(seed: seed, preferCanonical: preferCanonical)
         default:
             throw ChallengeEngineError.invalidFloorID(floorID)
         }
@@ -163,6 +165,15 @@ public struct DCChallengeEngine: ChallengeEngine, Sendable {
             return Floor07KVL.submit(for: instance, workingState: workingState, solver: solver)
         case 8:
             return Floor08MixedCircuits.submit(for: instance, workingState: workingState, solver: solver)
+        case 9:
+            return Floor09CircuitRepair.submit(for: instance, workingState: workingState, solver: solver)
+        case 10:
+            return Floor10RestoreWorkshop.submit(
+                for: instance,
+                workingState: workingState,
+                stageIndex: stageIndex,
+                solver: solver
+            )
         default:
             return SubmissionOutcome(
                 isAccepted: false,
@@ -198,6 +209,14 @@ public struct DCChallengeEngine: ChallengeEngine, Sendable {
             return Floor07KVL.revealSolutionState(for: instance, workingState: workingState)
         case 8:
             return Floor08MixedCircuits.revealSolutionState(for: instance, workingState: workingState)
+        case 9:
+            return Floor09CircuitRepair.revealSolutionState(for: instance, workingState: workingState)
+        case 10:
+            return Floor10RestoreWorkshop.revealSolutionState(
+                for: instance,
+                workingState: workingState,
+                stageIndex: stageIndex
+            )
         default:
             return workingState
         }

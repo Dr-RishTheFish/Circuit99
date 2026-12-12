@@ -250,83 +250,83 @@ public enum Floor03ParallelCircuits {
 
         let presentation = CircuitPresentation(
             nodePositions: [
-                topNodeID: SchematicPoint(x: 0.48, y: 0.22),
-                .ground: SchematicPoint(x: 0.48, y: 0.78)
+                topNodeID: SchematicPoint(x: 0.46, y: 0.22),
+                .ground: SchematicPoint(x: 0.46, y: 0.78)
             ],
             wireSegments: [
                 WireSegment(
                     id: "wire-top-bus",
                     points: [
-                        SchematicPoint(x: 0.18, y: 0.36),
-                        SchematicPoint(x: 0.18, y: 0.22),
-                        SchematicPoint(x: 0.78, y: 0.22),
-                        SchematicPoint(x: 0.78, y: 0.35)
+                        SchematicPoint(x: 0.12, y: 0.36),
+                        SchematicPoint(x: 0.12, y: 0.22),
+                        SchematicPoint(x: 0.83, y: 0.22),
+                        SchematicPoint(x: 0.83, y: 0.35)
                     ],
                     associatedComponentID: resistor2ID
                 ),
                 WireSegment(
                     id: "wire-r1-top",
                     points: [
-                        SchematicPoint(x: 0.48, y: 0.22),
-                        SchematicPoint(x: 0.48, y: 0.35)
+                        SchematicPoint(x: 0.46, y: 0.22),
+                        SchematicPoint(x: 0.46, y: 0.35)
                     ],
                     associatedComponentID: resistor1ID
                 ),
                 WireSegment(
                     id: "wire-r1-bottom",
                     points: [
-                        SchematicPoint(x: 0.48, y: 0.65),
-                        SchematicPoint(x: 0.48, y: 0.78)
+                        SchematicPoint(x: 0.46, y: 0.65),
+                        SchematicPoint(x: 0.46, y: 0.78)
                     ],
                     associatedComponentID: resistor1ID
                 ),
                 WireSegment(
                     id: "wire-bottom-bus",
                     points: [
-                        SchematicPoint(x: 0.78, y: 0.65),
-                        SchematicPoint(x: 0.78, y: 0.78),
-                        SchematicPoint(x: 0.18, y: 0.78),
-                        SchematicPoint(x: 0.18, y: 0.64)
+                        SchematicPoint(x: 0.83, y: 0.65),
+                        SchematicPoint(x: 0.83, y: 0.78),
+                        SchematicPoint(x: 0.12, y: 0.78),
+                        SchematicPoint(x: 0.12, y: 0.64)
                     ],
                     associatedComponentID: resistor2ID
                 )
             ],
             componentLayouts: [
                 sourceID: ComponentLayout(
-                    center: SchematicPoint(x: 0.18, y: 0.50),
+                    center: SchematicPoint(x: 0.12, y: 0.50),
                     span: 0.28,
                     orientation: .vertical,
                     labelAnchor: .left,
                     showPolarityMarkers: true
                 ),
                 resistor1ID: ComponentLayout(
-                    center: SchematicPoint(x: 0.48, y: 0.50),
+                    center: SchematicPoint(x: 0.46, y: 0.50),
                     span: 0.30,
                     orientation: .vertical,
                     labelAnchor: .right
                 ),
                 resistor2ID: ComponentLayout(
-                    center: SchematicPoint(x: 0.78, y: 0.50),
+                    center: SchematicPoint(x: 0.83, y: 0.50),
                     span: 0.30,
                     orientation: .vertical,
                     labelAnchor: .right
                 )
             ],
             junctionPoints: [
-                SchematicPoint(x: 0.48, y: 0.22),
-                SchematicPoint(x: 0.48, y: 0.78)
+                SchematicPoint(x: 0.46, y: 0.22),
+                SchematicPoint(x: 0.46, y: 0.78)
             ],
             annotations: [
                 SchematicAnnotation(
                     id: "req-label",
                     text: "R_eq",
-                    position: SchematicPoint(x: 0.34, y: 0.45),
+                    position: SchematicPoint(x: 0.30, y: 0.45),
                     style: .nodeLabel
                 ),
                 SchematicAnnotation(
                     id: "req-badge",
                     text: "?",
-                    position: SchematicPoint(x: 0.34, y: 0.56),
+                    position: SchematicPoint(x: 0.30, y: 0.56),
                     style: .targetBadge
                 )
             ]

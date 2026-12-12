@@ -485,7 +485,7 @@ public enum Floor05VoltageDivider {
                     id: "wire-vout-tap",
                     points: [
                         SchematicPoint(x: 0.66, y: 0.50),
-                        SchematicPoint(x: 0.82, y: 0.50)
+                        SchematicPoint(x: 0.78, y: 0.50)
                     ],
                     associatedComponentID: r2ID
                 ),
@@ -527,13 +527,13 @@ public enum Floor05VoltageDivider {
             ],
             junctionPoints: [
                 SchematicPoint(x: 0.66, y: 0.50),
-                SchematicPoint(x: 0.82, y: 0.50)
+                SchematicPoint(x: 0.78, y: 0.50)
             ],
             annotations: [
                 SchematicAnnotation(
                     id: "vout-label",
                     text: "V_out",
-                    position: SchematicPoint(x: 0.92, y: 0.50),
+                    position: SchematicPoint(x: 0.91, y: 0.50),
                     style: .nodeLabel
                 )
             ]

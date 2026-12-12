@@ -1,0 +1,89 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "56B39762-0E52-458C-908C-15065A57D083.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-completion_0_FA53D10F-9132-4DC9-B39C-AD7AF304FA14.png",
+        "timestamp" : 1797044416.935
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "6FEE2BC0-03AA-4711-8A54-1872D3061246.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-floor01-correct_0_AEB94806-114F-4343-8ED3-D2F4D11B0CFD.png",
+        "timestamp" : 1797044414.875
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "D3CD3853-2263-4828-9475-27BED47FCC6F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-floor01-hint-drawer_0_6C172CB3-D2A1-47AE-8CD8-AB5C3FA0663C.png",
+        "timestamp" : 1797044411.038
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "FEA3BA15-6904-4F7A-A9B0-2643E1D66918.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-floor01-incorrect_0_82BCA39F-B9DA-4D60-80AB-563BA455B8A1.png",
+        "timestamp" : 1797044407.427
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "0EB3E2BF-FDB0-4D13-A698-2DEA3CACE5A5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-floor01-adjusted_0_AC6FD2DF-C8C6-4E09-AEBA-C455A157DED8.png",
+        "timestamp" : 1797044405.354
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "14F707F6-0931-43E2-B15C-C903EB5D25F1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-floor01-initial_0_44E1366A-F9AA-4BE4-8B25-3ADEDBBBFA97.png",
+        "timestamp" : 1797044401.871
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "80ACBBAD-5D0B-4998-9DA7-4390B20E84FD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-settings_0_103BB152-8478-4B1D-A838-9392309638E1.png",
+        "timestamp" : 1797044397.15
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "DA35796E-5884-4832-9DEC-640A8A55AF1C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-directory_0_0725D12E-D6D1-41B5-9D84-51D8A08BBAF7.png",
+        "timestamp" : 1797044393.117
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C22BC42D-7EEA-4254-8E8E-BAA254C90909",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "1BB97432-2181-47B2-B097-7BCCC156C44D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-elevator_0_829CD266-E9F0-40EF-809C-35A7A992E4D7.png",
+        "timestamp" : 1797044390.688
+      }
+    ],
+    "testIdentifier" : "VisualQAScreenshotTests/testCaptureVerticalSliceScreenshots()",
+    "testIdentifierURL" : "test://com.apple.xcode/Circuit99/Circuit99UITests/VisualQAScreenshotTests/testCaptureVerticalSliceScreenshots"
+  }
+]

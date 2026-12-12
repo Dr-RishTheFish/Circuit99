@@ -44,6 +44,10 @@ public struct ElevatorDoorsView: View {
                             .offset(x: reduceMotion ? 0 : slideDistance)
                     }
                     .opacity(reduceMotion ? (1.0 - doorProgress) : 1.0)
+                    .animation(
+                        reduceMotion ? .easeInOut(duration: 0.16) : .easeInOut(duration: 0.36),
+                        value: doorProgress
+                    )
                 }
                 .frame(width: innerWidth, height: innerHeight)
                 .clipped()

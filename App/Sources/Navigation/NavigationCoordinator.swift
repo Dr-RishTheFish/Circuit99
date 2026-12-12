@@ -21,14 +21,17 @@ final class NavigationCoordinator {
 
     private let doorAnimationDuration: Duration
     private let reduceMotionDuration: Duration
+    private let completionGuardDuration: Duration
     private var transitionTask: Task<Void, Never>?
 
     init(
         doorAnimationDuration: Duration = .milliseconds(380),
-        reduceMotionDuration: Duration = .milliseconds(150)
+        reduceMotionDuration: Duration = .milliseconds(150),
+        completionGuardDuration: Duration = .milliseconds(200)
     ) {
         self.doorAnimationDuration = doorAnimationDuration
         self.reduceMotionDuration = reduceMotionDuration
+        self.completionGuardDuration = completionGuardDuration
     }
 
     func openDirectory() {
@@ -101,6 +104,17 @@ final class NavigationCoordinator {
             route = .workshopComplete
         } else {
             route = .completion(context)
+        }
+
+        if completionGuardDuration > .zero {
+            isTransitioning = true
+            let duration = completionGuardDuration
+            transitionTask = Task { @MainActor [weak self] in
+                try? await Task.sleep(for: duration)
+                guard let self, !Task.isCancelled else { return }
+                self.isTransitioning = false
+                self.transitionTask = nil
+            }
         }
     }
 

@@ -139,7 +139,8 @@ final class NavigationCoordinatorTests: XCTestCase {
     func testCompletionNextFloorReplayWorkshopCompleteAndReturnToElevator() async {
         let coordinator = NavigationCoordinator(
             doorAnimationDuration: .milliseconds(30),
-            reduceMotionDuration: .milliseconds(15)
+            reduceMotionDuration: .milliseconds(15),
+            completionGuardDuration: .zero
         )
         let solution = WorkedSolution(
             formula: "V = IR",
@@ -223,5 +224,42 @@ final class NavigationCoordinatorTests: XCTestCase {
         XCTAssertFalse(coordinator.isTransitioning)
         XCTAssertEqual(coordinator.doorPhase, .closed)
         XCTAssertEqual(coordinator.doorProgress, 0)
+    }
+
+    @MainActor
+    func testCompleteChallengeDebouncesImmediatePostSubmitActions() async {
+        let coordinator = NavigationCoordinator(
+            doorAnimationDuration: .milliseconds(40),
+            reduceMotionDuration: .milliseconds(15),
+            completionGuardDuration: .milliseconds(60)
+        )
+        let solution = WorkedSolution(
+            formula: "V = IR",
+            substitution: "R = 12 V / 3 A = 4 Ω",
+            resultWithUnits: "4 Ω",
+            meaning: "4 Ω limits current to 3.00 A."
+        )
+        let context = CompletionContext(
+            floorID: 1,
+            topicTitle: "Ohm's Law",
+            stars: 3,
+            isAssisted: false,
+            workedSolution: solution
+        )
+
+        coordinator.completeChallenge(context)
+        XCTAssertEqual(coordinator.route, .completion(context))
+        XCTAssertTrue(coordinator.isTransitioning)
+
+        // Rapid double-tap spillover must not trigger replay or returnToElevator while transitioning.
+        coordinator.replayFloor(1)
+        coordinator.returnToElevator(reduceMotion: true)
+        XCTAssertEqual(coordinator.route, .completion(context))
+
+        await coordinator.waitForPendingTransition()
+        XCTAssertFalse(coordinator.isTransitioning)
+
+        coordinator.replayFloor(1)
+        XCTAssertEqual(coordinator.route, .challenge(floorID: 1))
     }
 }

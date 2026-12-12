@@ -66,12 +66,16 @@ public struct EngineersNotesDrawer: View {
                     Text("ENGINEER'S NOTES")
                         .circuitTypography(.trackedCaption, weight: .semibold)
                         .foregroundStyle(ThemeTokens.cream)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.82)
 
                     Spacer(minLength: ThemeTokens.spacingXS)
 
                     Text("HINT")
                         .circuitTypography(.trackedCaption, weight: .semibold)
                         .foregroundStyle(ThemeTokens.mutedBrass)
+                        .lineLimit(1)
+                        .fixedSize()
 
                     HStack(spacing: 5) {
                         ForEach(1...totalTierCount, id: \.self) { tier in

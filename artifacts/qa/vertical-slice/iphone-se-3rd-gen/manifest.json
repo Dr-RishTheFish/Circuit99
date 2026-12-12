@@ -1,0 +1,89 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "0DB9645D-B1A4-4E50-B60B-16072664BA20.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-completion_0_FADAFD4C-4609-4CBB-8798-C316DD2C710E.png",
+        "timestamp" : 1797044600.31
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "35EC96DB-59F9-4A83-A68E-9986AA90D54B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-floor01-correct_0_88C57AD8-95E3-4093-9C70-43ED22643402.png",
+        "timestamp" : 1797044598.236
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "8509DF7B-D311-4350-92DE-B62FF0D2356C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-floor01-hint-drawer_0_3923D4A3-36C9-4F3B-8DBA-6B71BD54F99C.png",
+        "timestamp" : 1797044594.222
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "A3D7A07F-7444-42C1-AF65-5BD797C440F0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-floor01-incorrect_0_5ABF092A-F07F-4995-858E-4198EB81023F.png",
+        "timestamp" : 1797044590.673
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "300A909A-AD37-4F88-8E29-9D912C9D4769.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-floor01-adjusted_0_7D2428F5-551A-4658-8E41-FDE9ABCD7B2D.png",
+        "timestamp" : 1797044588.655
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "1E79B911-63A9-426A-89AF-CF51469F5B3F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-floor01-initial_0_F71BACE5-3710-4B1C-B7C2-C92BCF61D843.png",
+        "timestamp" : 1797044585.335
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "29287DE4-F469-4B57-B8CF-70D66034C1D1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-settings_0_2731DC34-3EFC-41A5-B8E3-EAB1D9BCA397.png",
+        "timestamp" : 1797044580.648
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "8E482C02-06DE-4D44-A982-58E0578EF819.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-directory_0_EEC85823-FE30-4678-9AA5-35D2873C2CA8.png",
+        "timestamp" : 1797044576.614
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4227A1A5-016D-4C36-9915-E35A4AE16E29",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "04B1A61D-FB0A-4BCF-8D9B-0B3E2F80734B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-elevator_0_E5501BC1-D174-46FC-94E1-E5BD525BA167.png",
+        "timestamp" : 1797044574.266
+      }
+    ],
+    "testIdentifier" : "VisualQAScreenshotTests/testCaptureVerticalSliceScreenshots()",
+    "testIdentifierURL" : "test://com.apple.xcode/Circuit99/Circuit99UITests/VisualQAScreenshotTests/testCaptureVerticalSliceScreenshots"
+  }
+]

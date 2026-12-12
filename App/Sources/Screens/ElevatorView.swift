@@ -46,24 +46,31 @@ public struct ElevatorView: View {
         ZStack {
             CircuitBackdropView(kind: .elevator)
 
-            ViewThatFits(in: .vertical) {
-                compactFittingLayout
-                ScrollView(showsIndicators: false) {
-                    elevatorStackContent(compact: false)
-                        .padding(.bottom, ThemeTokens.spacingLG)
+            GeometryReader { geometry in
+                let hasNotice = (statusNotice?.isEmpty == false)
+                let doorCapRatio: CGFloat = hasNotice ? 0.34 : 0.42
+                let doorMaxHeight = min(336, max(150, geometry.size.height * doorCapRatio))
+
+                ViewThatFits(in: .vertical) {
+                    compactFittingLayout(doorMaxHeight: doorMaxHeight)
+
+                    ScrollView(showsIndicators: false) {
+                        elevatorStackContent(compact: false, doorMaxHeight: min(260, doorMaxHeight))
+                            .padding(.bottom, ThemeTokens.spacingLG)
+                    }
                 }
+                .padding(.horizontal, ThemeTokens.outerPadding)
             }
-            .padding(.horizontal, ThemeTokens.outerPadding)
         }
     }
 
-    private var compactFittingLayout: some View {
-        elevatorStackContent(compact: true)
+    private func compactFittingLayout(doorMaxHeight: CGFloat) -> some View {
+        elevatorStackContent(compact: true, doorMaxHeight: doorMaxHeight)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     @ViewBuilder
-    private func elevatorStackContent(compact: Bool) -> some View {
+    private func elevatorStackContent(compact: Bool, doorMaxHeight: CGFloat) -> some View {
         VStack(spacing: 0) {
             headerBar
                 .padding(.top, ThemeTokens.spacingXS)
@@ -98,8 +105,8 @@ public struct ElevatorView: View {
 
             ElevatorDoorsView(doorProgress: doorProgress, reduceMotion: reduceMotion)
                 .aspectRatio(0.96, contentMode: .fit)
-                .frame(maxWidth: 320, maxHeight: compact ? 340 : 320)
-                .frame(minHeight: 160)
+                .frame(maxWidth: 320, maxHeight: doorMaxHeight)
+                .frame(minHeight: 150)
 
             if let statusNotice, !statusNotice.isEmpty {
                 Text(statusNotice)

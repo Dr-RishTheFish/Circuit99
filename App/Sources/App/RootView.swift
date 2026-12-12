@@ -192,6 +192,18 @@ struct RootView: View {
                     },
                     onReturnToElevator: {
                         handleExitChallengeToElevator()
+                    },
+                    onSelectSlot: { componentID in
+                        handleSelectSlot(componentID)
+                    },
+                    onAssignSlotOption: { componentID, option in
+                        handleAssignSlotOption(componentID: componentID, option: option)
+                    },
+                    onNumericalInputChange: { updatedInput in
+                        handleNumericalInputChange(updatedInput)
+                    },
+                    onKeyTapFeedback: {
+                        feedbackService.trigger(.keypadKey)
                     }
                 )
                 .id(coordinator.activeChallengeReplayNonce)
@@ -228,7 +240,24 @@ struct RootView: View {
             )
 
         case .workshopComplete:
-            workshopCompleteFallbackView
+            WorkshopCompleteView(
+                floorsClearedCount: progressionStore.progression.floorsDiscoveredCount,
+                totalBestStars: progressionStore.progression.totalStars,
+                maxStars: ProgressionState.prototypePlayableCap * 3,
+                conceptSummaries: Self.workshopConceptSummaries,
+                onReturnToElevator: {
+                    feedbackService.trigger(.elevatorReturn)
+                    coordinator.returnToElevator(reduceMotion: effectiveReduceMotion)
+                },
+                onOpenDirectory: {
+                    feedbackService.trigger(.elevatorReturn)
+                    coordinator.returnToElevator(reduceMotion: true)
+                    Task { @MainActor in
+                        await coordinator.waitForPendingTransition()
+                        coordinator.openDirectory()
+                    }
+                }
+            )
         }
     }
 
@@ -304,34 +333,6 @@ struct RootView: View {
                 }
                 .padding(.horizontal, ThemeTokens.outerPadding)
             }
-        }
-    }
-
-    private var workshopCompleteFallbackView: some View {
-        ZStack {
-            CircuitBackdropView(kind: .elevator)
-
-            VStack(spacing: ThemeTokens.spacingLG) {
-                Text("FLOOR 10")
-                    .circuitTypography(.headerLabel, weight: .medium)
-                    .foregroundStyle(ThemeTokens.mutedBrass)
-
-                Text("Workshop Complete.")
-                    .circuitTypography(.displayTitle)
-                    .foregroundStyle(ThemeTokens.cream)
-
-                Text("10 / 10 FLOORS CLEARED")
-                    .circuitTypography(.trackedCaption, weight: .semibold)
-                    .foregroundStyle(ThemeTokens.brass)
-
-                Button("RETURN TO ELEVATOR") {
-                    feedbackService.trigger(.elevatorReturn)
-                    coordinator.returnToElevator(reduceMotion: effectiveReduceMotion)
-                }
-                .buttonStyle(PrimaryActionButtonStyle())
-                .padding(.horizontal, ThemeTokens.outerPadding)
-            }
-            .padding(.horizontal, ThemeTokens.outerPadding)
         }
     }
 
@@ -423,12 +424,13 @@ struct RootView: View {
                 )
                 if let distinct = makeDistinctSeededInstance(
                     floorID: key.floorID,
-                    previousInstance: canonical
+                    previousInstance: canonical,
+                    additionalExcludedSeeds: [canonical.seed]
                 ) {
                     activeSession = ChallengeSessionState(instance: distinct)
                     return
                 }
-                let freshSeed = nextDistinctSeed(excluding: [Floor01OhmsLaw.canonicalSeed])
+                let freshSeed = nextDistinctSeed(excluding: [canonical.seed])
                 let instance = try engine.makeChallenge(
                     floorID: key.floorID,
                     seed: freshSeed,
@@ -483,6 +485,34 @@ struct RootView: View {
         }
     }
 
+    private func handleSelectSlot(_ componentID: ComponentID?) {
+        guard let current = activeSession, !current.isCompleted else { return }
+        activeSession = reducer.reduce(
+            current,
+            action: .interact(.selectSlot(componentID: componentID))
+        )
+        if componentID != nil {
+            feedbackService.trigger(.slotSelect)
+        }
+    }
+
+    private func handleAssignSlotOption(componentID: ComponentID, option: SlotPartOption) {
+        guard let current = activeSession, !current.isCompleted else { return }
+        activeSession = reducer.reduce(
+            current,
+            action: .interact(.assignSlotOption(componentID: componentID, option: option))
+        )
+        feedbackService.trigger(.partAssign)
+    }
+
+    private func handleNumericalInputChange(_ updatedInput: String) {
+        guard let current = activeSession, !current.isCompleted else { return }
+        activeSession = reducer.reduce(
+            current,
+            action: .interact(.setNumericalInput(updatedInput))
+        )
+    }
+
     private func currentResistorOhms(for componentID: ComponentID, in session: ChallengeSessionState) -> Double? {
         if let override = session.workingState.componentOverrides[componentID],
            case .resistor(let ohms) = override.kind {
@@ -523,6 +553,8 @@ struct RootView: View {
                 isAssisted: isAssisted,
                 workedSolution: solution
             )
+        } else if updated.currentStageIndex > current.currentStageIndex {
+            feedbackService.trigger(.partAssign)
         } else if updated.lastFeedback != nil {
             feedbackService.trigger(.diagnosticWarning)
         }
@@ -591,9 +623,19 @@ struct RootView: View {
 
     private func makeDistinctSeededInstance(
         floorID: Int,
-        previousInstance: ChallengeInstance
+        previousInstance: ChallengeInstance,
+        additionalExcludedSeeds: Set<UInt64> = []
     ) -> ChallengeInstance? {
-        var excluded: Set<UInt64> = [Floor01OhmsLaw.canonicalSeed, previousInstance.seed]
+        var excluded = additionalExcludedSeeds
+        excluded.insert(previousInstance.seed)
+        if let canonicalSeed = (try? engine.makeChallenge(
+            floorID: floorID,
+            seed: nil,
+            preferCanonical: true
+        ))?.seed {
+            excluded.insert(canonicalSeed)
+        }
+
         for _ in 0..<12 {
             let candidateSeed = nextDistinctSeed(excluding: excluded)
             excluded.insert(candidateSeed)
@@ -601,7 +643,10 @@ struct RootView: View {
                 floorID: floorID,
                 seed: candidateSeed,
                 preferCanonical: false
-            ), candidate.workedSolution.substitution != previousInstance.workedSolution.substitution {
+            ),
+            candidate.workedSolution.substitution != previousInstance.workedSolution.substitution
+                || candidate.baseGraph != previousInstance.baseGraph
+                || candidate.stages.map(\.objectiveText) != previousInstance.stages.map(\.objectiveText) {
                 return candidate
             }
         }
@@ -616,6 +661,28 @@ struct RootView: View {
         }
         return candidate
     }
+
+    private static let workshopConceptSummaries: [(floorID: Int, topic: String, formula: String)] = {
+        let formulas: [Int: String] = [
+            1: "V = IR",
+            2: "R_eq = R₁ + R₂",
+            3: "1/R_eq = 1/R₁ + 1/R₂",
+            4: "P = V² / R",
+            5: "V_out = V_in·R₂/(R₁+R₂)",
+            6: "∑ I_in = ∑ I_out",
+            7: "∑ ΔV = 0",
+            8: "R_eq = R₁ + (R₂ ∥ R₃)",
+            9: "Fault Isolation",
+            10: "3-Stage Bus"
+        ]
+        return (1...ProgressionState.prototypePlayableCap).compactMap { floorID in
+            guard let descriptor = FloorCatalog.descriptor(for: floorID),
+                  let formula = formulas[floorID] else {
+                return nil
+            }
+            return (floorID: floorID, topic: descriptor.topic, formula: formula)
+        }
+    }()
 }
 
 private struct ChallengeRouteLoadKey: Equatable {

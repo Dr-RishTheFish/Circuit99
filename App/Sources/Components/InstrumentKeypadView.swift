@@ -7,6 +7,7 @@ public struct InstrumentKeypadView: View {
     private let unit: EngineeringUnit
     private let allowsSign: Bool
     private let isEnabled: Bool
+    private let compactLayout: Bool
     private let roundingHint: String?
     private let onInputChange: @MainActor (String) -> Void
     private let onKeyTapFeedback: (@MainActor () -> Void)?
@@ -18,6 +19,7 @@ public struct InstrumentKeypadView: View {
         unit: EngineeringUnit,
         allowsSign: Bool,
         isEnabled: Bool = true,
+        compactLayout: Bool = false,
         roundingHint: String? = nil,
         onInputChange: @escaping @MainActor (String) -> Void,
         onKeyTapFeedback: (@MainActor () -> Void)? = nil
@@ -26,23 +28,29 @@ public struct InstrumentKeypadView: View {
         self.unit = unit
         self.allowsSign = allowsSign
         self.isEnabled = isEnabled
+        self.compactLayout = compactLayout
         self.roundingHint = roundingHint
         self.onInputChange = onInputChange
         self.onKeyTapFeedback = onKeyTapFeedback
     }
 
     private var effectiveKeyHeight: CGFloat {
-        min(max(keyHeight, ThemeTokens.minimumTouchTarget), 56)
+        if compactLayout {
+            return min(max(keyHeight, ThemeTokens.minimumTouchTarget), 46)
+        }
+        return min(max(keyHeight, ThemeTokens.minimumTouchTarget), 56)
     }
 
-    private let keySpacing: CGFloat = 6
+    private var keySpacing: CGFloat {
+        compactLayout ? 4 : 6
+    }
 
     private var displayedValueText: String {
         input.isEmpty ? "0" : input
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: ThemeTokens.spacingXS) {
+        VStack(alignment: .leading, spacing: compactLayout ? 4 : ThemeTokens.spacingXS) {
             readoutBox
 
             if let roundingHint, !roundingHint.isEmpty {
@@ -56,7 +64,7 @@ public struct InstrumentKeypadView: View {
 
             keyGrid
         }
-        .padding(10)
+        .padding(compactLayout ? 6 : 10)
         .brassCardSurface(
             fillColor: ThemeTokens.gameplayCardSurface,
             borderColor: ThemeTokens.mutedBrass.opacity(0.38),
@@ -100,7 +108,7 @@ public struct InstrumentKeypadView: View {
         }
         .padding(.horizontal, ThemeTokens.spacingSM)
         .frame(minHeight: ThemeTokens.minimumTouchTarget)
-        .padding(.vertical, 4)
+        .padding(.vertical, compactLayout ? 0 : 4)
         .background(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(ThemeTokens.indicatorPanelBackground)

@@ -18,21 +18,23 @@ public enum SchematicSymbolRenderer: Sendable {
             return CGRect(origin: .zero, size: canvasSize)
         }
 
-        let horizontalMargin = max(22, canvasSize.width * 0.075)
-        let verticalMargin = max(16, canvasSize.height * 0.085)
+        let horizontalMargin = max(24, canvasSize.width * 0.08)
+        let verticalMargin = max(14, canvasSize.height * 0.085)
         let availableWidth = max(40, canvasSize.width - horizontalMargin * 2)
         let availableHeight = max(40, canvasSize.height - verticalMargin * 2)
 
-        let targetAspect: CGFloat = 1.42
+        let minAspect: CGFloat = 1.42
+        let maxAspect: CGFloat = 2.45
+        let effectiveAspect = min(maxAspect, max(minAspect, availableWidth / availableHeight))
         let width: CGFloat
         let height: CGFloat
 
-        if availableWidth / availableHeight > targetAspect {
+        if availableWidth / availableHeight > effectiveAspect {
             height = availableHeight
-            width = height * targetAspect
+            width = height * effectiveAspect
         } else {
             width = availableWidth
-            height = width / targetAspect
+            height = width / effectiveAspect
         }
 
         let originX = (canvasSize.width - width) / 2
@@ -55,17 +57,14 @@ public enum SchematicSymbolRenderer: Sendable {
         isStaticAnalysis: Bool,
         lockedComponentIDs: Set<ComponentID>
     ) -> SchematicElementState {
-        if lockedComponentIDs.contains(component.id) {
-            return .energized
-        }
+        _ = lockedComponentIDs
         if isStaticAnalysis {
             return .staticNominal
         }
 
         switch solveResult {
         case .solved(let solution):
-            if solution.energizedComponents.contains(component.id)
-                || solution.conductingComponents.contains(component.id) {
+            if solution.energizedComponents.contains(component.id) {
                 return .energized
             }
             return .inactive
@@ -101,9 +100,6 @@ public enum SchematicSymbolRenderer: Sendable {
                 graph.presentation.componentLayouts[component.id]?.branchGroupID == branchGroupID
             }
             if !groupComponents.isEmpty {
-                if groupComponents.contains(where: { lockedComponentIDs.contains($0.id) }) {
-                    return .energized
-                }
                 if isStaticAnalysis {
                     return .staticNominal
                 }
@@ -169,7 +165,7 @@ public enum SchematicSymbolRenderer: Sendable {
 
         context.stroke(
             grid,
-            with: .color(ThemeTokens.signal.opacity(0.035)),
+            with: .color(ThemeTokens.signal.opacity(0.03)),
             style: StrokeStyle(lineWidth: 0.5)
         )
     }
@@ -233,7 +229,7 @@ public enum SchematicSymbolRenderer: Sendable {
             context.fill(dot, with: .color(junctionColor))
         }
 
-        // 3. Draw each circuit component symbol and label
+        // 3. Draw all component symbols, knockouts, slot frames, and current arrows
         for component in graph.components {
             guard let layout = presentation.componentLayouts[component.id] else { continue }
             let state = componentState(
@@ -243,7 +239,7 @@ public enum SchematicSymbolRenderer: Sendable {
                 lockedComponentIDs: lockedComponentIDs
             )
             let isSelected = selectedSlotID == component.id
-            drawComponent(
+            drawComponentBody(
                 component,
                 layout: layout,
                 nodePositions: presentation.nodePositions,
@@ -251,16 +247,40 @@ public enum SchematicSymbolRenderer: Sendable {
                 state: state,
                 isSelected: isSelected,
                 isReplaceableSlot: {
-                    if case .replaceableSlot = component.interactionRole { return true }
+                    if case .replaceableSlot = component.interactionRole,
+                       !lockedComponentIDs.contains(component.id) { return true }
                     return false
                 }(),
                 context: &context
             )
         }
 
-        // 4. Draw presentation annotations (V_out, ?, +, -)
+        // 4. Draw all component labels in a separate pass above knockouts/symbols
+        for component in graph.components {
+            guard let layout = presentation.componentLayouts[component.id] else { continue }
+            drawComponentLabel(
+                component,
+                layout: layout,
+                in: rect,
+                canvasSize: size,
+                context: &context
+            )
+        }
+
+        // 5. Draw presentation annotations (V_out, ?, +, -), keeping node labels clear of target badges below them
+        let targetBadges = presentation.annotations.filter { $0.style == .targetBadge }
         for annotation in presentation.annotations {
-            drawAnnotation(annotation, in: rect, context: &context)
+            var overridePoint: CGPoint?
+            if annotation.style == .nodeLabel,
+               let pairedBadge = targetBadges.first(where: { badge in
+                   abs(annotation.position.x - badge.position.x) <= 0.03
+                       && (badge.position.y - annotation.position.y) > 0
+                       && (badge.position.y - annotation.position.y) <= 0.20
+               }) {
+                let badgePt = project(pairedBadge.position, in: rect)
+                overridePoint = CGPoint(x: badgePt.x, y: badgePt.y - 21)
+            }
+            drawAnnotation(annotation, at: overridePoint, in: rect, context: &context)
         }
 
         let suppliedPower: Double = {
@@ -295,7 +315,7 @@ public enum SchematicSymbolRenderer: Sendable {
         )
     }
 
-    nonisolated private static func drawComponent(
+    nonisolated private static func drawComponentBody(
         _ component: CircuitComponent,
         layout: ComponentLayout,
         nodePositions: [NodeID: SchematicPoint],
@@ -312,7 +332,7 @@ public enum SchematicSymbolRenderer: Sendable {
 
         // Knock out any underlying wire segment across the active symbol body
         let bodySpan = clampedSpan * 0.72
-        let bodyThickness: CGFloat = 28
+        let bodyThickness: CGFloat = 24
         let knockoutRect: CGRect = layout.orientation == .horizontal
             ? CGRect(x: center.x - bodySpan / 2, y: center.y - bodyThickness / 2, width: bodySpan, height: bodyThickness)
             : CGRect(x: center.x - bodyThickness / 2, y: center.y - bodySpan / 2, width: bodyThickness, height: bodySpan)
@@ -430,34 +450,56 @@ public enum SchematicSymbolRenderer: Sendable {
                 context: &context
             )
         }
+    }
 
-        // Component value / unknown label
-        if let labelText = formattedLabel(for: component, layout: layout) {
-            let textColor = layout.showUnknownBadge ? ThemeTokens.displayAmber : ThemeTokens.cream
-            let text = Text(labelText)
-                .font(.system(size: 14, weight: .medium, design: .default).monospacedDigit())
-                .foregroundStyle(textColor)
+    /// Draws component value / unknown label clamped safely inside canvas bounds after all symbol knockouts.
+    nonisolated private static func drawComponentLabel(
+        _ component: CircuitComponent,
+        layout: ComponentLayout,
+        in plotRect: CGRect,
+        canvasSize: CGSize,
+        context: inout GraphicsContext
+    ) {
+        guard let labelText = formattedLabel(for: component, layout: layout) else { return }
 
-            let offsetDistance: CGFloat = 18
-            let position: CGPoint
-            let anchor: UnitPoint
-            switch layout.labelAnchor {
-            case .top:
-                position = CGPoint(x: center.x, y: center.y - offsetDistance)
-                anchor = .bottom
-            case .bottom:
-                position = CGPoint(x: center.x, y: center.y + offsetDistance)
-                anchor = .top
-            case .left:
-                position = CGPoint(x: center.x - offsetDistance - 2, y: center.y)
-                anchor = .trailing
-            case .right:
-                position = CGPoint(x: center.x + offsetDistance + 2, y: center.y)
-                anchor = .leading
-            }
+        let center = project(layout.center, in: plotRect)
+        let textColor = layout.showUnknownBadge ? ThemeTokens.displayAmber : ThemeTokens.cream
+        let fontSize: CGFloat = plotRect.width < 235 ? 11.0 : 12.5
+        let text = Text(labelText)
+            .font(.system(size: fontSize, weight: .medium, design: .default).monospacedDigit())
+            .foregroundStyle(textColor)
+        let resolvedText = context.resolve(text)
+        let measuredSize = resolvedText.measure(in: CGSize(width: max(120, canvasSize.width), height: 48))
 
-            context.draw(text, at: position, anchor: anchor)
+        let offsetDistance: CGFloat = {
+            if case .dcVoltageSource = component.kind { return 22 }
+            return 16
+        }()
+
+        var position: CGPoint
+        let anchor: UnitPoint
+        switch layout.labelAnchor {
+        case .top:
+            position = CGPoint(x: center.x, y: center.y - offsetDistance)
+            anchor = .bottom
+            position.x = min(max(position.x, measuredSize.width / 2 + 2), max(measuredSize.width / 2 + 2, canvasSize.width - measuredSize.width / 2 - 2))
+            position.y = max(measuredSize.height + 2, position.y)
+        case .bottom:
+            position = CGPoint(x: center.x, y: center.y + offsetDistance)
+            anchor = .top
+            position.x = min(max(position.x, measuredSize.width / 2 + 2), max(measuredSize.width / 2 + 2, canvasSize.width - measuredSize.width / 2 - 2))
+            position.y = min(max(2, canvasSize.height - measuredSize.height - 2), position.y)
+        case .left:
+            position = CGPoint(x: center.x - offsetDistance - 2, y: center.y)
+            anchor = .trailing
+            position.x = max(measuredSize.width + 2, position.x)
+        case .right:
+            position = CGPoint(x: center.x + offsetDistance + 2, y: center.y)
+            anchor = .leading
+            position.x = min(max(2, canvasSize.width - measuredSize.width - 2), position.x)
         }
+
+        context.draw(resolvedText, at: position, anchor: anchor)
     }
 
     /// IEEE 6-peak zigzag resistor (`∧∨∧∨∧∨`) centered at `center` along `orientation`.
@@ -544,8 +586,8 @@ public enum SchematicSymbolRenderer: Sendable {
         strokeSymbolPath(shortPlate, color: color, state: state, lineWidth: 3.25, context: &context)
 
         if showPolarityMarkers {
-            let plusPos = point(along: posU + (positiveFirstAlongAxis ? -10 : 10), perp: longPlateHalfWidth + 6)
-            let minusPos = point(along: negU + (positiveFirstAlongAxis ? 10 : -10), perp: longPlateHalfWidth + 6)
+            let plusPos = point(along: posU + (positiveFirstAlongAxis ? -11 : 11), perp: 13)
+            let minusPos = point(along: negU + (positiveFirstAlongAxis ? 11 : -11), perp: 13)
             context.draw(
                 Text("+").font(.system(size: 12, weight: .semibold)).foregroundStyle(ThemeTokens.cream),
                 at: plusPos,
@@ -707,10 +749,11 @@ public enum SchematicSymbolRenderer: Sendable {
 
     nonisolated private static func drawAnnotation(
         _ annotation: SchematicAnnotation,
+        at overridePoint: CGPoint? = nil,
         in plotRect: CGRect,
         context: inout GraphicsContext
     ) {
-        let point = project(annotation.position, in: plotRect)
+        let point = overridePoint ?? project(annotation.position, in: plotRect)
         switch annotation.style {
         case .nodeLabel:
             let text = Text(annotation.text)

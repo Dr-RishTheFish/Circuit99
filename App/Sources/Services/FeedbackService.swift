@@ -17,7 +17,12 @@ enum FeedbackEvent: Equatable, Sendable {
 
 @MainActor
 protocol FeedbackAudioHandling: AnyObject {
+    func setEnabled(_ enabled: Bool)
     func play(event: FeedbackEvent)
+}
+
+extension FeedbackAudioHandling {
+    func setEnabled(_ enabled: Bool) {}
 }
 
 @MainActor
@@ -34,12 +39,15 @@ final class FeedbackService {
     ) {
         self.settings = settings
         self.haptics = haptics ?? HapticService(isEnabled: settings.hapticsEnabled)
-        self.audioHandler = audioHandler
+        let resolvedAudio = audioHandler ?? ProceduralAudioService(isEnabled: settings.soundEnabled)
+        resolvedAudio.setEnabled(settings.soundEnabled)
+        self.audioHandler = resolvedAudio
     }
 
     func updateSettings(_ newSettings: PlayerSettingsDTO) {
         settings = newSettings
         haptics.setEnabled(newSettings.hapticsEnabled)
+        audioHandler?.setEnabled(newSettings.soundEnabled)
     }
 
     func shouldReduceMotion(environmentReduceMotion: Bool? = nil) -> Bool {

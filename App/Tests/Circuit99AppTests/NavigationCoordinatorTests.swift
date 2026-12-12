@@ -3,6 +3,20 @@ import XCTest
 import Circuit99Engine
 
 final class NavigationCoordinatorTests: XCTestCase {
+    private func makeUnimplementedFloor02Descriptors() -> [FloorDescriptor] {
+        FloorCatalog.descriptors.map { descriptor in
+            FloorDescriptor(
+                floorID: descriptor.floorID,
+                title: descriptor.title,
+                topic: descriptor.topic,
+                mode: descriptor.mode,
+                isImplementedInPrototype: descriptor.isImplementedInPrototype,
+                isAvailableInCurrentBuild: descriptor.floorID == 1,
+                engineDomain: descriptor.engineDomain
+            )
+        }
+    }
+
     @MainActor
     func testAscendFromElevatorDebouncesDuplicateTapsAndOpensDoors() async {
         let coordinator = NavigationCoordinator(
@@ -76,6 +90,8 @@ final class NavigationCoordinatorTests: XCTestCase {
             doorAnimationDuration: .milliseconds(40),
             reduceMotionDuration: .milliseconds(15)
         )
+        let unimplementedFloor02Descriptors = makeUnimplementedFloor02Descriptors()
+
         var progressMap = ProgressionState().progressByFloor
         progressMap[1] = FloorProgressDTO(floorID: 1, isUnlocked: true, isCompleted: true, bestStars: 3, attemptCount: 1)
         progressMap[2] = FloorProgressDTO(floorID: 2, isUnlocked: true, isCompleted: false)
@@ -87,7 +103,7 @@ final class NavigationCoordinatorTests: XCTestCase {
         coordinator.openDirectory()
         let directoryLaunch = coordinator.launchFloor(
             2,
-            descriptors: FloorCatalog.descriptors,
+            descriptors: unimplementedFloor02Descriptors,
             progression: progression,
             reduceMotion: false
         )
@@ -99,7 +115,7 @@ final class NavigationCoordinatorTests: XCTestCase {
 
         coordinator.dismissModal()
         let elevatorAscend = coordinator.ascendFromElevator(
-            descriptors: FloorCatalog.descriptors,
+            descriptors: unimplementedFloor02Descriptors,
             progression: progression,
             reduceMotion: false
         )
@@ -164,10 +180,10 @@ final class NavigationCoordinatorTests: XCTestCase {
         progressMap[2] = FloorProgressDTO(floorID: 2, isUnlocked: true, isCompleted: false)
         let progression = ProgressionState(progressByFloor: progressMap)
 
-        // Vertical slice: Floor 02 is unlocked but not yet open in this build.
+        // Synthetic vertical-slice guard: Floor 02 is unlocked but marked unavailable in build.
         let blockedNext = coordinator.nextFloor(
             from: 1,
-            descriptors: FloorCatalog.descriptors,
+            descriptors: makeUnimplementedFloor02Descriptors(),
             progression: progression,
             reduceMotion: false
         )
@@ -175,21 +191,10 @@ final class NavigationCoordinatorTests: XCTestCase {
         XCTAssertEqual(coordinator.route, .completion(context))
         XCTAssertNotNil(coordinator.completionNotice)
 
-        // When Floor 02 becomes available in build, nextFloor transitions directly to Floor 02.
-        let allAvailableDescriptors = FloorCatalog.descriptors.map { descriptor in
-            FloorDescriptor(
-                floorID: descriptor.floorID,
-                title: descriptor.title,
-                topic: descriptor.topic,
-                mode: descriptor.mode,
-                isImplementedInPrototype: descriptor.isImplementedInPrototype,
-                isAvailableInCurrentBuild: descriptor.floorID <= 10,
-                engineDomain: descriptor.engineDomain
-            )
-        }
+        // Live catalog: Floor 02 is available and advances cleanly.
         let allowedNext = coordinator.nextFloor(
             from: 1,
-            descriptors: allAvailableDescriptors,
+            descriptors: FloorCatalog.descriptors,
             progression: progression,
             reduceMotion: true
         )
@@ -261,5 +266,31 @@ final class NavigationCoordinatorTests: XCTestCase {
 
         coordinator.replayFloor(1)
         XCTAssertEqual(coordinator.route, .challenge(floorID: 1))
+    }
+
+    @MainActor
+    func testProceduralAudioServiceDegradesGracefullyAcrossAllEvents() {
+        let audio = ProceduralAudioService(isEnabled: true)
+        XCTAssertTrue(audio.isEnabled)
+
+        let events: [FeedbackEvent] = [
+            .elevatorAscend,
+            .elevatorReturn,
+            .sliderStep,
+            .slotSelect,
+            .partAssign,
+            .keypadKey,
+            .hintReveal,
+            .diagnosticWarning,
+            .challengeCleared,
+            .workshopCompleted
+        ]
+        for event in events {
+            audio.play(event: event)
+        }
+
+        audio.setEnabled(false)
+        XCTAssertFalse(audio.isEnabled)
+        audio.play(event: .challengeCleared)
     }
 }

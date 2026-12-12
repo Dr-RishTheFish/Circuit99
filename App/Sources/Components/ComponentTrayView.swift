@@ -7,6 +7,7 @@ public struct ComponentTrayView: View {
     private let options: [SlotPartOption]
     private let selectedOptionID: String?
     private let isEnabled: Bool
+    private let compactLayout: Bool
     private let onSelectOption: @MainActor (SlotPartOption) -> Void
 
     public init(
@@ -14,12 +15,14 @@ public struct ComponentTrayView: View {
         options: [SlotPartOption],
         selectedOptionID: String?,
         isEnabled: Bool = true,
+        compactLayout: Bool = false,
         onSelectOption: @escaping @MainActor (SlotPartOption) -> Void
     ) {
         self.slotLabel = slotLabel
         self.options = options
         self.selectedOptionID = selectedOptionID
         self.isEnabled = isEnabled
+        self.compactLayout = compactLayout
         self.onSelectOption = onSelectOption
     }
 
@@ -29,7 +32,7 @@ public struct ComponentTrayView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: ThemeTokens.spacingSM) {
+        VStack(alignment: .leading, spacing: compactLayout ? 6 : ThemeTokens.spacingSM) {
             HStack(spacing: ThemeTokens.spacingXS) {
                 Circle()
                     .fill(ThemeTokens.brass)
@@ -115,7 +118,7 @@ public struct ComponentTrayView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(ThemeTokens.spacingSM)
+        .padding(compactLayout ? 8 : ThemeTokens.spacingSM)
         .frame(maxWidth: .infinity, alignment: .leading)
         .brassCardSurface(
             fillColor: ThemeTokens.gameplayCardSurface,

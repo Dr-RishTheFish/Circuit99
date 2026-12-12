@@ -85,7 +85,7 @@ final class Floor01VerticalSliceUITests: XCTestCase {
     }
 
     @MainActor
-    func testFloor01EndToEndDiagnosticsHintsCompletionAndFloor02Guard() {
+    func testFloor01EndToEndDiagnosticsHintsCompletionAndNextFloorAdvance() {
         let app = launchApp(storeName: "Floor01VerticalSlice", fresh: true)
 
         let ascendButton = app.buttons["elevator.ascendButton"]
@@ -149,33 +149,26 @@ final class Floor01VerticalSliceUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["V = IR"].exists)
         XCTAssertTrue(app.staticTexts["R = 12 V / 3 A = 4 Ω"].exists)
 
+        // Floor 02 is now unlocked and playable via NEXT FLOOR ↑.
         let nextFloorButton = app.buttons["completion.nextFloorButton"]
         XCTAssertTrue(nextFloorButton.exists)
-        XCTAssertFalse(nextFloorButton.isEnabled)
+        XCTAssertTrue(nextFloorButton.isEnabled)
+        nextFloorButton.tap()
 
-        // Return to Elevator: verify 02 ↑ and 1 / 99 FLOORS DISCOVERED.
-        app.buttons["completion.elevatorButton"].tap()
+        XCTAssertTrue(app.staticTexts["challenge.topicTitle"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["challenge.floorLabel"].label, "FLOOR 02")
+        XCTAssertEqual(app.staticTexts["challenge.topicTitle"].label, "SERIES CIRCUITS")
+
+        // Return to Elevator from Floor 02: verify 02 ↑, 1 / 99 FLOORS DISCOVERED, and Directory state.
+        app.buttons["challenge.elevatorButton"].tap()
         XCTAssertTrue(app.buttons["elevator.ascendButton"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.otherElements["elevator.floorIndicator"].label, "Floor 02")
         XCTAssertEqual(app.staticTexts["elevator.progressLabel"].label, "1 / 99 FLOORS DISCOVERED")
 
-        // Attempting to ascend onto unlocked-but-unimplemented Floor 02 stays safely on Elevator.
-        app.buttons["elevator.ascendButton"].tap()
-        XCTAssertFalse(app.staticTexts["challenge.topicTitle"].exists)
-        XCTAssertTrue(app.staticTexts["elevator.statusNotice"].waitForExistence(timeout: 3))
-
-        // Directory shows Floor 01 completed with 2 stars and Floor 02 Current, blocking entry cleanly.
         app.buttons["elevator.directoryButton"].tap()
         XCTAssertTrue(app.buttons["directory.closeButton"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["directory.floor.01"].label.contains("Completed, 2 of 3 stars"))
         XCTAssertTrue(app.buttons["directory.floor.02"].label.contains("Current floor"))
-
-        app.buttons["directory.floor.02"].tap()
-        XCTAssertTrue(app.buttons["directory.closeButton"].exists)
-        let directoryNotice = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS[c] %@", "Diagnostic:", "Floor 02")
-        ).firstMatch
-        XCTAssertTrue(directoryNotice.waitForExistence(timeout: 3))
     }
 
     @MainActor
@@ -308,7 +301,6 @@ final class Floor01VerticalSliceUITests: XCTestCase {
     }
 
     private func parseTargetAmperes(from instruction: String) -> Double? {
-        // Matches e.g. "Set the resistance to deliver 2.5 A."
         let tokens = instruction.split(separator: " ")
         for (index, token) in tokens.enumerated() where token.hasPrefix("A") && index > 0 {
             if let value = Double(tokens[index - 1]) {
@@ -319,7 +311,6 @@ final class Floor01VerticalSliceUITests: XCTestCase {
     }
 
     private func parseReadoutAmperes(from readout: String) -> Double? {
-        // Matches e.g. "I = 1.00 A"
         let tokens = readout.split(separator: " ")
         for (index, token) in tokens.enumerated() where token == "A" && index > 0 {
             if let value = Double(tokens[index - 1]) {

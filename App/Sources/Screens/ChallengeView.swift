@@ -121,15 +121,27 @@ public struct ChallengeView: View {
                     .padding(.top, ThemeTokens.spacingXS)
 
                 GeometryReader { geometry in
-                    let schematicCap = resolvedSchematicMaxHeight(for: geometry.size.height)
+                    let isCompactHeight = geometry.size.height < 580
+                    let schematicCap = resolvedSchematicMaxHeight(
+                        for: geometry.size.height,
+                        isCompactHeight: isCompactHeight
+                    )
 
                     ViewThatFits(in: .vertical) {
-                        challengeBodyContent(schematicMaxHeight: schematicCap, isScrollable: false)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        challengeBodyContent(
+                            schematicMaxHeight: schematicCap,
+                            isScrollable: false,
+                            isCompactHeight: isCompactHeight
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
 
                         ScrollView(showsIndicators: false) {
-                            challengeBodyContent(schematicMaxHeight: schematicCap, isScrollable: true)
-                                .padding(.bottom, ThemeTokens.spacingSM)
+                            challengeBodyContent(
+                                schematicMaxHeight: schematicCap,
+                                isScrollable: true,
+                                isCompactHeight: isCompactHeight
+                            )
+                            .padding(.bottom, ThemeTokens.spacingSM)
                         }
                     }
                     .padding(.horizontal, ThemeTokens.outerPadding)
@@ -140,12 +152,31 @@ public struct ChallengeView: View {
         }
     }
 
-    private func resolvedSchematicMaxHeight(for workspaceHeight: CGFloat) -> CGFloat {
-        if session.currentStage.usesNumericKeypad {
-            return min(215, max(145, workspaceHeight * 0.34))
+    private func resolvedSchematicMaxHeight(
+        for workspaceHeight: CGFloat,
+        isCompactHeight: Bool
+    ) -> CGFloat {
+        if isCompactHeight {
+            if session.instance.stages.count > 1 && session.currentStage.usesNumericKeypad {
+                return min(110, max(100, workspaceHeight * 0.20))
+            }
+            if session.currentStage.usesNumericKeypad {
+                return min(126, max(104, workspaceHeight * 0.24))
+            }
+            if !editableSlots.isEmpty || adjustableSliders.count > 1 {
+                return min(152, max(118, workspaceHeight * 0.29))
+            }
+            return min(215, max(145, workspaceHeight * 0.40))
         }
-        if adjustableSliders.count > 1 {
-            return min(230, max(150, workspaceHeight * 0.36))
+
+        if session.instance.stages.count > 1 && session.currentStage.usesNumericKeypad {
+            return min(168, max(135, workspaceHeight * 0.25))
+        }
+        if session.currentStage.usesNumericKeypad {
+            return min(215, max(140, workspaceHeight * 0.33))
+        }
+        if !editableSlots.isEmpty || adjustableSliders.count > 1 {
+            return min(235, max(145, workspaceHeight * 0.35))
         }
         return min(265, max(165, workspaceHeight * 0.44))
     }
@@ -210,12 +241,14 @@ public struct ChallengeView: View {
 
             Button(action: onSubmit) {
                 Text(session.currentStage.primaryButtonTitle)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.78)
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(PrimaryActionButtonStyle())
             .padding(.horizontal, ThemeTokens.outerPadding)
-            .padding(.top, ThemeTokens.spacingXS)
-            .padding(.bottom, ThemeTokens.spacingSM)
+            .padding(.top, 6)
+            .padding(.bottom, 8)
             .accessibilityIdentifier("challenge.primaryActionButton")
         }
         .background(ThemeTokens.gameplayBackground.opacity(0.96))
@@ -230,8 +263,12 @@ public struct ChallengeView: View {
     }
 
     @ViewBuilder
-    private func challengeBodyContent(schematicMaxHeight: CGFloat, isScrollable: Bool) -> some View {
-        VStack(spacing: ThemeTokens.spacingXS) {
+    private func challengeBodyContent(
+        schematicMaxHeight: CGFloat,
+        isScrollable: Bool,
+        isCompactHeight: Bool
+    ) -> some View {
+        VStack(spacing: isCompactHeight ? 4 : ThemeTokens.spacingXS) {
             if session.instance.stages.count > 1 {
                 StageProgressHeaderView(
                     currentStageIndex: session.currentStageIndex,
@@ -239,11 +276,11 @@ public struct ChallengeView: View {
                     stageTitle: session.currentStage.title,
                     completedStageIndices: session.completedStageIndices
                 )
-                .padding(.top, 2)
+                .padding(.top, isCompactHeight ? 0 : 2)
             }
 
-            heroHeader
-                .padding(.top, session.instance.stages.count > 1 ? 2 : ThemeTokens.spacingXS)
+            heroHeader(isCompactHeight: isCompactHeight)
+                .padding(.top, isCompactHeight ? 0 : (session.instance.stages.count > 1 ? 2 : ThemeTokens.spacingXS))
 
             SchematicCanvasView(
                 graph: preview.effectiveGraph,
@@ -255,10 +292,10 @@ public struct ChallengeView: View {
                 onSelectComponent: slotTapHandler
             )
             .frame(maxHeight: schematicMaxHeight)
-            .frame(minHeight: 145)
+            .frame(minHeight: isCompactHeight ? 100 : 135)
 
             if !preview.liveMeasurements.isEmpty {
-                liveMeasurementsRow
+                liveMeasurementsRow(isCompactHeight: isCompactHeight)
             }
 
             if let feedback = session.lastFeedback {
@@ -279,23 +316,24 @@ public struct ChallengeView: View {
             )
 
             if !isScrollable {
-                Spacer(minLength: 2)
+                Spacer(minLength: isCompactHeight ? 0 : 2)
             }
 
-            stageInputControls
-                .padding(.bottom, isScrollable ? 0 : ThemeTokens.spacingXS)
+            stageInputControls(isCompactHeight: isCompactHeight)
+                .padding(.bottom, isScrollable ? 0 : (isCompactHeight ? 2 : ThemeTokens.spacingXS))
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: session.lastFeedback)
     }
 
     @ViewBuilder
-    private var stageInputControls: some View {
+    private func stageInputControls(isCompactHeight: Bool) -> some View {
         if session.currentStage.usesNumericKeypad {
             InstrumentKeypadView(
                 input: session.workingState.numericalInput,
                 unit: resolvedKeypadUnit,
                 allowsSign: session.currentStage.keypadAllowsSign,
                 isEnabled: !session.isCompleted,
+                compactLayout: isCompactHeight,
                 roundingHint: roundingInstruction,
                 onInputChange: onNumericalInputChange,
                 onKeyTapFeedback: onKeyTapFeedback
@@ -309,7 +347,7 @@ public struct ChallengeView: View {
                         spec: item.spec,
                         value: sliderCurrentValue(for: item.component, spec: item.spec),
                         isEnabled: !session.isCompleted,
-                        compactSpacing: adjustableSliders.count > 1,
+                        compactSpacing: adjustableSliders.count > 1 || (isCompactHeight && session.instance.stages.count > 1),
                         onChange: { newValue in
                             onSliderChange(item.component.id, newValue)
                         }
@@ -333,6 +371,7 @@ public struct ChallengeView: View {
                 options: slot.spec.availableOptions,
                 selectedOptionID: selectedOptionID,
                 isEnabled: !session.isCompleted,
+                compactLayout: isCompactHeight,
                 onSelectOption: { option in
                     onAssignSlotOption(slot.component.id, option)
                 }
@@ -344,7 +383,7 @@ public struct ChallengeView: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, ThemeTokens.spacingMD)
-                .padding(.vertical, ThemeTokens.spacingSM)
+                .padding(.vertical, isCompactHeight ? 8 : ThemeTokens.spacingSM)
                 .brassCardSurface(
                     fillColor: ThemeTokens.gameplayCardSurface,
                     borderColor: ThemeTokens.mutedBrass.opacity(0.35)
@@ -353,59 +392,140 @@ public struct ChallengeView: View {
         }
     }
 
-    private var heroHeader: some View {
-        VStack(spacing: 4) {
+    private func heroHeader(isCompactHeight: Bool) -> some View {
+        VStack(spacing: isCompactHeight ? 2 : 4) {
             Text(session.instance.topicTitle.uppercased())
                 .circuitTypography(.screenTitle)
                 .foregroundStyle(ThemeTokens.cream)
                 .multilineTextAlignment(.center)
+                .lineLimit(isCompactHeight ? 2 : nil)
+                .minimumScaleFactor(isCompactHeight ? 0.78 : 1.0)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("challenge.topicTitle")
 
             Text(session.currentStage.objectiveText)
                 .circuitTypography(.body)
                 .foregroundStyle(ThemeTokens.cream.opacity(0.84))
                 .multilineTextAlignment(.center)
+                .minimumScaleFactor(isCompactHeight ? 0.88 : 1.0)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("challenge.instructionText")
         }
         .frame(maxWidth: .infinity)
     }
 
-    private var liveMeasurementsRow: some View {
-        let isSingle = preview.liveMeasurements.count == 1
-        return HStack(spacing: isSingle ? ThemeTokens.spacingSM : 6) {
-            ForEach(preview.liveMeasurements) { measurement in
-                let valueWithUnit = measurement.formattedValue.hasSuffix(measurement.unit.rawValue)
-                    ? measurement.formattedValue
-                    : "\(measurement.formattedValue) \(measurement.unit.rawValue)"
+    private func liveMeasurementsRow(isCompactHeight: Bool) -> some View {
+        let count = preview.liveMeasurements.count
+        let isSingle = count == 1
+        return Group {
+            if isSingle {
+                measurementPillsHStack(
+                    measurements: preview.liveMeasurements,
+                    isSingle: true,
+                    isCompactHeight: isCompactHeight
+                )
+            } else if count == 3 {
+                ViewThatFits(in: .horizontal) {
+                    measurementPillsHStack(
+                        measurements: preview.liveMeasurements,
+                        isSingle: false,
+                        isCompactHeight: isCompactHeight
+                    )
 
-                Text("\(measurement.label) = \(valueWithUnit)")
-                    .circuitTypography(isSingle ? .monospacedReadout : .monospacedValue)
-                    .foregroundStyle(ThemeTokens.signal)
-                    .lineLimit(1)
-                    .minimumScaleFactor(isSingle ? 0.8 : 0.72)
-                    .padding(.horizontal, isSingle ? 22 : 10)
-                    .padding(.vertical, isSingle ? 9 : 7)
-                    .background(
-                        RoundedRectangle(cornerRadius: isSingle ? 14 : 10, style: .continuous)
-                            .fill(ThemeTokens.gameplayBackground.opacity(0.95))
+                    VStack(spacing: isCompactHeight ? 4 : 6) {
+                        measurementPillsHStack(
+                            measurements: Array(preview.liveMeasurements.prefix(2)),
+                            isSingle: false,
+                            isCompactHeight: isCompactHeight
+                        )
+                        measurementPill(
+                            for: preview.liveMeasurements[2],
+                            isSingle: false,
+                            isCompactHeight: isCompactHeight
+                        )
+                    }
+
+                    VStack(spacing: 6) {
+                        ForEach(preview.liveMeasurements) { measurement in
+                            measurementPill(
+                                for: measurement,
+                                isSingle: false,
+                                isCompactHeight: isCompactHeight
+                            )
+                        }
+                    }
+                }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    measurementPillsHStack(
+                        measurements: preview.liveMeasurements,
+                        isSingle: false,
+                        isCompactHeight: isCompactHeight
                     )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: isSingle ? 14 : 10, style: .continuous)
-                            .strokeBorder(ThemeTokens.signal.opacity(0.88), lineWidth: isSingle ? 1.5 : 1.2)
-                    )
-                    .shadow(color: ThemeTokens.signal.opacity(0.18), radius: isSingle ? 8 : 4)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(measurement.label) = \(valueWithUnit)")
-                    .accessibilityValue("\(measurement.formattedValue) \(measurement.unit.accessibilityName)")
-                    .accessibilityIdentifier(
-                        isSingle
-                            ? "challenge.liveReadoutPill"
-                            : "challenge.liveReadoutPill.\(measurement.id)"
-                    )
+                    VStack(spacing: 6) {
+                        ForEach(preview.liveMeasurements) { measurement in
+                            measurementPill(
+                                for: measurement,
+                                isSingle: false,
+                                isCompactHeight: isCompactHeight
+                            )
+                        }
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private func measurementPillsHStack(
+        measurements: [LiveMeasurement],
+        isSingle: Bool,
+        isCompactHeight: Bool
+    ) -> some View {
+        HStack(spacing: isSingle ? ThemeTokens.spacingSM : 6) {
+            ForEach(measurements) { measurement in
+                measurementPill(
+                    for: measurement,
+                    isSingle: isSingle,
+                    isCompactHeight: isCompactHeight
+                )
+            }
+        }
+    }
+
+    private func measurementPill(
+        for measurement: LiveMeasurement,
+        isSingle: Bool,
+        isCompactHeight: Bool
+    ) -> some View {
+        let valueWithUnit = measurement.formattedValue.hasSuffix(measurement.unit.rawValue)
+            ? measurement.formattedValue
+            : "\(measurement.formattedValue) \(measurement.unit.rawValue)"
+
+        return Text("\(measurement.label) = \(valueWithUnit)")
+            .circuitTypography(isSingle ? .monospacedReadout : .monospacedValue)
+            .foregroundStyle(ThemeTokens.signal)
+            .lineLimit(1)
+            .minimumScaleFactor(isSingle ? 0.8 : 0.72)
+            .padding(.horizontal, isSingle ? 22 : (isCompactHeight ? 8 : 10))
+            .padding(.vertical, isSingle ? 9 : (isCompactHeight ? 4 : 7))
+            .background(
+                RoundedRectangle(cornerRadius: isSingle ? 14 : 10, style: .continuous)
+                    .fill(ThemeTokens.gameplayBackground.opacity(0.95))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: isSingle ? 14 : 10, style: .continuous)
+                    .strokeBorder(ThemeTokens.signal.opacity(0.88), lineWidth: isSingle ? 1.5 : 1.2)
+            )
+            .shadow(color: ThemeTokens.signal.opacity(0.18), radius: isSingle ? 8 : 4)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(measurement.label) = \(valueWithUnit)")
+            .accessibilityValue("\(measurement.formattedValue) \(measurement.unit.accessibilityName)")
+            .accessibilityIdentifier(
+                isSingle
+                    ? "challenge.liveReadoutPill"
+                    : "challenge.liveReadoutPill.\(measurement.id)"
+            )
     }
 
     private func sliderCurrentValue(

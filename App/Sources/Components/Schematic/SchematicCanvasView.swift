@@ -76,55 +76,21 @@ public struct SchematicCanvasView: View {
                     reduceMotion: reduceMotion
                 )
 
-                // VoiceOver accessibility overlays and >= 44x44 tap targets for replaceable slots
-                componentOverlayLayer(in: rect)
+                SchematicAccessibilityOverlay(
+                    graph: graph,
+                    plotRect: rect,
+                    solveResult: solveResult,
+                    isStaticAnalysis: isStaticAnalysis,
+                    selectedSlotID: selectedSlotID,
+                    lockedComponentIDs: lockedComponentIDs,
+                    onSelectSlot: onSelectComponent
+                )
             }
             .frame(width: size.width, height: size.height)
         }
-        .aspectRatio(1.42, contentMode: .fit)
+        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("challenge.schematicCanvas")
-    }
-
-    @ViewBuilder
-    private func componentOverlayLayer(in plotRect: CGRect) -> some View {
-        ForEach(graph.components) { component in
-            if let layout = graph.presentation.componentLayouts[component.id],
-               component.kind != .idealWire
-                || layout.showUnknownBadge
-                || layout.showCurrentArrow
-                || layout.displayValueOverride != nil {
-                let point = SchematicSymbolRenderer.project(layout.center, in: plotRect)
-                let label = accessibilityDescription(for: component, layout: layout)
-
-                if case .replaceableSlot = component.interactionRole,
-                   let onSelectComponent {
-                    Button {
-                        onSelectComponent(component.id)
-                    } label: {
-                        Color.clear
-                            .frame(
-                                minWidth: ThemeTokens.minimumTouchTarget,
-                                minHeight: ThemeTokens.minimumTouchTarget
-                            )
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .position(point)
-                    .accessibilityLabel(label)
-                    .accessibilityValue(selectedSlotID == component.id ? "Selected" : "Tap to select slot")
-                    .accessibilityAddTraits(selectedSlotID == component.id ? .isSelected : [])
-                    .accessibilityIdentifier("schematic.slot.\(component.id.rawValue)")
-                } else {
-                    Color.clear
-                        .frame(width: 44, height: 44)
-                        .position(point)
-                        .allowsHitTesting(false)
-                        .accessibilityElement()
-                        .accessibilityLabel(label)
-                }
-            }
-        }
     }
 
     private func activePaths(in plotRect: CGRect) -> [Path] {
@@ -153,33 +119,5 @@ public struct SchematicCanvasView: View {
             return solution.totalSuppliedPower
         }
         return 0
-    }
-
-    private func accessibilityDescription(
-        for component: CircuitComponent,
-        layout: ComponentLayout
-    ) -> String {
-        if let override = layout.displayValueOverride {
-            return override
-        }
-        let name = component.label.isEmpty ? component.id.rawValue : component.label
-        if layout.showUnknownBadge {
-            return "\(name), unknown value"
-        }
-        if layout.hideNominalValue {
-            return name
-        }
-        switch component.kind {
-        case .resistor(let ohms):
-            return "Resistor \(name), \(SchematicSymbolRenderer.formatScalar(ohms)) \(EngineeringUnit.ohm.accessibilityName)"
-        case .dcVoltageSource(let volts):
-            return "Direct current voltage source \(name), \(SchematicSymbolRenderer.formatScalar(volts)) \(EngineeringUnit.volt.accessibilityName)"
-        case .dcCurrentSource(let amperes):
-            return "Direct current source \(name), \(SchematicSymbolRenderer.formatScalar(amperes)) \(EngineeringUnit.ampere.accessibilityName)"
-        case .idealSwitch(let isClosed):
-            return "Switch \(name), \(isClosed ? "closed" : "open")"
-        case .idealWire:
-            return "Wire"
-        }
     }
 }

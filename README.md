@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ CIRCUIT 99
+# CIRCUIT 99
 
 **99 floors of engineering. One problem at a time.**
 
@@ -16,7 +16,7 @@ A native iOS electrical engineering puzzle game built with **Swift 6**, **SwiftU
 
 ---
 
-## 📱 App Showcase & Live Simulator Screens
+## App Showcase & Live Simulator Screens
 
 > *All screenshots below are captured directly from the native iOS 18.0 simulator build.*
 
@@ -53,7 +53,7 @@ A native iOS electrical engineering puzzle game built with **Swift 6**, **SwiftU
 
 ---
 
-## ✨ Key Highlights
+## Key Highlights
 
 - **Real DC Circuit Simulation (`Circuit99Engine`)**: Every measurement, fault state, open/short circuit, and power calculation is solved in real time using Modified Nodal Analysis (Gaussian elimination with partial pivoting) — zero hardcoded answers.
 - **10 Playable Floors (`01–10`)**: Sequential progression from Ohm's Law (`V = IR`) through Series/Parallel/Mixed networks, Power, Voltage Dividers, KCL, KVL, Multi-Slot Circuit Repair, and a 3-Stage Boss Challenge.
@@ -64,7 +64,7 @@ A native iOS electrical engineering puzzle game built with **Swift 6**, **SwiftU
 
 ---
 
-## 🧭 Floor Curriculum (V0.1)
+## Floor Curriculum (V0.1)
 
 | Floor | Topic | Mode | Core Concept |
 | :---: | :--- | :--- | :--- |
@@ -81,7 +81,7 @@ A native iOS electrical engineering puzzle game built with **Swift 6**, **SwiftU
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```text
 circuit99/
@@ -103,7 +103,7 @@ circuit99/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - **Xcode 16+** (iOS 18.0+ SDK)
